@@ -88,7 +88,7 @@ struct AliasDetailView: View {
                     Vibration.warning.vibrate(fallBackToOldSchool: true)
                     showingDeletionAlert = true
                 }, label: {
-                    Text("Delete")
+                    Text("حذف")
                         .foregroundColor(.red)
                 })
             }
@@ -146,7 +146,7 @@ private struct ActionsSection: View {
     var body: some View {
         Section(content: {
             Button(action: enterFullScreen) {
-                Text("Enter full screen")
+                Text("عرض بملء الشاشة")
             }
         }, header: {
             VStack(alignment: .leading) {
@@ -188,7 +188,7 @@ private struct ActionsSection: View {
                 viewModel.update(option: .pinned(!alias.pinned))
             },
             image: Image(systemName: viewModel.alias.pinned ? "bookmark.slash" : "bookmark.fill"),
-            text: Text(viewModel.alias.pinned ? "unpin" : "pin")
+            text: Text(viewModel.alias.pinned ? "إلغاء التثبيت" : "تثبيت")
         )
             .foregroundColor(alias.pinned ? .red : .slPurple)
     }
@@ -200,7 +200,7 @@ private struct ActionsSection: View {
                 viewModel.toggle()
             },
             image: Image(systemName: alias.enabled ? "circle.dashed" : "checkmark.circle.fill"),
-            text: Text(alias.enabled ? "deactivate" : "activate")
+            text: Text(alias.enabled ? "تعطيل" : "تفعيل")
         )
             .foregroundColor(alias.enabled ? .red : .slPurple)
     }
@@ -213,7 +213,7 @@ private struct ActionsSection: View {
                 UIPasteboard.general.string = alias.email
             },
             image: Image(systemName: "doc.on.doc.fill"),
-            text: Text("copy")
+            text: Text("نسخ")
         )
             .foregroundColor(.slPurple)
     }
@@ -230,7 +230,7 @@ private struct ActionsSection: View {
                         showingContacts = true
                     },
                     image: Image(systemName: "paperplane.fill"),
-                    text: Text("contacts")
+                    text: Text("جهات الاتصال")
                 )
                     .foregroundColor(.slPurple)
             })
@@ -251,9 +251,9 @@ private struct MailboxesSection: View {
                     .lineLimit(5)
             })
         }, header: {
-            Text("Mailboxes")
+            Text("صناديق البريد")
         }, footer: {
-            Button("What are mailboxes?") {
+            Button("ما صناديق البريد؟") {
                 selectedUrlString = "https://simplelogin.io/docs/mailbox/add-mailbox/"
             }
             .foregroundColor(.slPurple)
@@ -279,9 +279,9 @@ private struct NameSection: View {
                     showingEditView = true
                 }
         }, header: {
-            Text("Display name")
+            Text("الاسم الظاهر")
         }, footer: {
-            Text("Your display name when sending emails from this alias")
+            Text("اسمك الظاهر عند إرسال رسائل من هذا العنوان البديل")
         })
     }
 }
@@ -303,7 +303,7 @@ private struct NotesSection: View {
                     showingEditView = true
                 }
         }, header: {
-            Text("Notes")
+            Text("الملاحظات")
         })
     }
 }
@@ -315,7 +315,7 @@ private struct ActivitiesSection: View {
     var body: some View {
         Section(content: {
             if viewModel.alias.noActivities {
-                Text("No activities")
+                Text("لا يوجد نشاط")
                     .foregroundColor(.secondary)
                     .font(.body.italic())
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -330,13 +330,13 @@ private struct ActivitiesSection: View {
                     NavigationLink(destination: {
                         AllActivitiesView(viewModel: viewModel)
                     }, label: {
-                        Text("Show all activities")
+                        Text("عرض جميع الأنشطة")
                     })
                 }
             }
         }, header: {
             VStack(alignment: .leading) {
-                Text("Last 14 days activities")
+                Text("نشاط آخر ١٤ يومًا")
                 if !viewModel.activities.isEmpty {
                     HStack {
                         section(action: .forward,
@@ -393,7 +393,7 @@ private struct ActivityView: View {
                     copiedText = activity.reverseAlias
                     UIPasteboard.general.string = activity.reverseAlias
                 }, label: {
-                    Label("Copy reverse-alias\n(with display name)", systemImage: "doc.on.doc")
+                    Label("نسخ العنوان العكسي\n(مع الاسم الظاهر)", systemImage: "doc.on.doc")
                 })
 
                 Button(action: {
@@ -401,7 +401,7 @@ private struct ActivityView: View {
                     copiedText = activity.reverseAliasAddress
                     UIPasteboard.general.string = activity.reverseAliasAddress
                 }, label: {
-                    Label("Copy reverse-alias\n(without display name)", systemImage: "doc.on.doc")
+                    Label("نسخ العنوان العكسي\n(دون الاسم الظاهر)", systemImage: "doc.on.doc")
                 })
             }
 
@@ -411,7 +411,7 @@ private struct ActivityView: View {
                         UIApplication.shared.open(mailToUrl)
                     }
                 }, label: {
-                    Label("Open default email client", systemImage: "paperplane")
+                    Label("فتح تطبيق البريد الافتراضي", systemImage: "paperplane")
                 })
             }
         }, label: {
@@ -451,7 +451,7 @@ private struct AllActivitiesView: View {
                         }
                 }
             }, header: {
-                Text("Last 14 days activities")
+                Text("نشاط آخر ١٤ يومًا")
             })
         }
         .toolbar {
@@ -502,11 +502,11 @@ private struct EditMailboxesView: View {
                 }
             }, header: {
                 if !viewModel.mailboxes.isEmpty {
-                    Text("Mailboxes")
+                    Text("صناديق البريد")
                 }
             }, footer: {
                 if !viewModel.mailboxes.isEmpty {
-                    PrimaryButton(title: "Save") {
+                    PrimaryButton(title: "حفظ") {
                         viewModel.update(option: .mailboxIds(selectedIds))
                     }
                     .padding(.vertical)
@@ -547,9 +547,9 @@ private struct EditNotesView: View {
                         .disabled(viewModel.isUpdating)
                         .frame(minHeight: 150)
                 }, header: {
-                    Text("Notes")
+                    Text("الملاحظات")
                 }, footer: {
-                    PrimaryButton(title: "Save") {
+                    PrimaryButton(title: "حفظ") {
                         viewModel.update(option: .note(notes))
                     }
                     .padding(.vertical)
@@ -580,7 +580,7 @@ private struct EditNotesView: View {
 
     private var cancelButton: some View {
         Button(action: dismiss.callAsFunction) {
-            Text("Cancel")
+            Text("إلغاء")
         }
     }
 }
@@ -602,9 +602,9 @@ private struct EditDisplayNameView: View {
                     TextField("", text: $displayName)
                         .disabled(viewModel.isUpdating)
                 }, header: {
-                    Text("Display name")
+                    Text("الاسم الظاهر")
                 }, footer: {
-                    PrimaryButton(title: "Save") {
+                    PrimaryButton(title: "حفظ") {
                         viewModel.update(option: .name(displayName))
                     }
                     .padding(.vertical)
@@ -632,7 +632,7 @@ private struct EditDisplayNameView: View {
 
     private var cancelButton: some View {
         Button(action: dismiss.callAsFunction) {
-            Text("Cancel")
+            Text("إلغاء")
         }
     }
 }

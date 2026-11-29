@@ -215,7 +215,7 @@ struct AliasesView: View {
         }
         .alert(isPresented: $showingDeleteConfirmationAlert) {
             guard let selectedAlias = selectedAlias else {
-                return Alert(title: Text("selectedAlias is nil"))
+                return Alert(title: Text("لم يُحدد عنوان بديل"))
             }
 
             return Alert.deleteConfirmation(alias: selectedAlias) {
@@ -226,7 +226,7 @@ struct AliasesView: View {
         .alertToastCopyMessage(isPresenting: showingCopiedEmailAlert, message: copiedEmail)
         .alertToastError($viewModel.error)
         .alertToastCompletionMessage(isPresenting: $showingCreatedAliasAlert,
-                                     title: "Created",
+                                     title: "تم الإنشاء",
                                      subTitle: createdAlias?.email ?? "")
     }
 
@@ -278,9 +278,9 @@ enum AliasStatus: CustomStringConvertible, CaseIterable {
 
     var description: String {
         switch self {
-        case .all: return "All"
-        case .active: return "Active"
-        case .inactive: return "Inactive"
+        case .all: return "الكل"
+        case .active: return "نشط"
+        case .inactive: return "غير نشط"
         }
     }
 }

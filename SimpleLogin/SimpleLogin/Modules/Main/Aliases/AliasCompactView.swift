@@ -196,7 +196,7 @@ private struct ActionsView: View {
             Button {
                 onToggle()
             } label: {
-                Label("Active", systemImage: alias.enabled ? "checkmark.circle.fill" : "circle.dashed")
+                Label("نشط", systemImage: alias.enabled ? "checkmark.circle.fill" : "circle.dashed")
                     .foregroundColor(alias.enabled ? .accentColor : Color(.darkGray))
             }
             .buttonStyle(.plain)

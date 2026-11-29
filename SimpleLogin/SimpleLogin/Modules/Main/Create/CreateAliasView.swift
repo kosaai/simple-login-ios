@@ -45,11 +45,11 @@ struct CreateAliasView: View {
                                 mailboxes: viewModel.mailboxes)
                 } else if !viewModel.isLoading {
                     Button(action: viewModel.fetchOptionsAndMailboxes) {
-                        Label("Retry", systemImage: "gobackward")
+                        Label("إعادة المحاولة", systemImage: "gobackward")
                     }
                 }
             }
-            .navigationBarTitle("Create an alias", displayMode: .inline)
+            .navigationBarTitle("إنشاء عنوان بديل", displayMode: .inline)
             .navigationBarItems(leading: cancelButton)
         }
         .accentColor(.slPurple)
@@ -85,7 +85,7 @@ struct CreateAliasView: View {
             presentationMode.wrappedValue.dismiss()
             onCancel?()
         }, label: {
-            Text("Cancel")
+            Text("إلغاء")
         })
     }
 }
@@ -108,7 +108,7 @@ private struct ContentView: View {
     private var prefixAndSuffixSection: some View {
         Section(content: {
             VStack(alignment: .leading) {
-                TextField("Custom prefix", text: $viewModel.prefix.animation())
+                TextField("بادئة مخصصة", text: $viewModel.prefix.animation())
                     .textFieldStyle(.roundedBorder)
                     .labelsHidden()
                     .autocapitalization(.none)
@@ -119,7 +119,7 @@ private struct ContentView: View {
                     }
 
                 if !viewModel.prefix.isEmpty, !viewModel.prefix.isValidPrefix {
-                    Text("Only lowercase letters, numbers, dot (.), dashes (-) & underscore are supported.")
+                    Text("يُسمح فقط بالأحرف اللاتينية الصغيرة والأرقام والنقطة (.) والشرطة (-) والشرطة السفلية (_) .")
                         .font(.caption)
                         .foregroundColor(.red)
                         .animation(.default, value: viewModel.prefix)
@@ -144,7 +144,7 @@ private struct ContentView: View {
 
             if viewModel.prefix.isValidPrefix {
                 VStack(alignment: .leading) {
-                    Text("You're about to create".uppercased())
+                    Text("أنت على وشك إنشاء".uppercased())
                         .font(.caption2)
                         .fontWeight(.medium)
                         .foregroundColor(.secondary)
@@ -158,7 +158,7 @@ private struct ContentView: View {
                 .fixedSize(horizontal: false, vertical: true)
             }
         }, header: {
-            Text("Alias address")
+            Text("العنوان البديل")
         })
     }
 
@@ -167,13 +167,13 @@ private struct ContentView: View {
             TextEditor(text: $viewModel.notes)
                 .frame(height: 80)
         }, header: {
-            Text("Notes")
+            Text("الملاحظات")
         })
     }
 
     private var buttons: some View {
         VStack {
-            PrimaryButton(title: "Create", action: viewModel.createAlias)
+            PrimaryButton(title: "إنشاء", action: viewModel.createAlias)
             .padding(.vertical)
             .opacity(viewModel.canCreate ? 1 : 0.5)
             .disabled(!viewModel.canCreate)
@@ -186,7 +186,7 @@ private struct ContentView: View {
                     horizontalLine
                         .frame(width: lineWidth)
 
-                    Text("OR")
+                    Text("أو")
                         .font(.caption2)
                         .fontWeight(.medium)
 
@@ -198,12 +198,12 @@ private struct ContentView: View {
             }
 
             Group {
-                Button("Random by word") {
+                Button("عشوائي باستخدام كلمة") {
                     viewModel.random(mode: .word)
                 }
                 .padding(.vertical, 10)
 
-                Button("Random by UUID") {
+                Button("عشوائي باستخدام معرّف فريد") {
                     viewModel.random(mode: .uuid)
                 }
             }
@@ -221,10 +221,10 @@ private struct ContentView: View {
                 Text(selectedMailboxes.map { $0.email }.joined(separator: "\n"))
             })
         }, header: {
-            Text("Mailboxes")
+            Text("صناديق البريد")
         }, footer: {
             VStack {
-                Button("What are mailboxes?") {
+                Button("ما صناديق البريد؟") {
                     selectedUrlString = "https://simplelogin.io/docs/mailbox/add-mailbox/"
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -277,7 +277,7 @@ private struct EditMailboxesView: View {
                 }
             }
         }
-        .navigationTitle("Mailboxes")
+        .navigationTitle("صناديق البريد")
         .navigationBarItems(trailing: reloadButton)
     }
 

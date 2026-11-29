@@ -56,14 +56,14 @@ struct SignUpView: View {
             .padding()
 
             Group {
-                Text("By clicking \"Create account\", you agree to abide by SimpleLogin's Terms & Conditions.")
+                Text("بالضغط على «إنشاء حساب»، فإنك توافق على شروط وأحكام الخدمة.")
                     .padding(.vertical)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 Button(action: {
                     showingTermsAndConditions = true
                 }, label: {
-                    Text("View Terms & Conditions")
+                    Text("عرض الشروط والأحكام")
                 })
                 .foregroundColor(.blue)
             }
@@ -77,7 +77,7 @@ struct SignUpView: View {
                 Divider()
 
                 Button(action: dismiss.callAsFunction) {
-                    Text("Already have an account")
+                    Text("لدي حساب بالفعل")
                         .font(.callout)
                 }
                 .padding(.vertical)
@@ -106,9 +106,9 @@ struct SignUpView: View {
         .alertToastLoading(isPresenting: $showingLoadingAlert)
         .alertToastError($viewModel.error)
         .alert(isPresented: $showingRegisteredEmailAlert) {
-            Alert(title: Text("You are all set"),
-                  message: Text("We've sent an email to \(viewModel.email). Please check your inbox."),
-                  dismissButton: .default(Text("OK")) {
+            Alert(title: Text("تم إعداد حسابك"),
+                  message: Text("أرسلنا رسالة إلى \(viewModel.email). يرجى التحقق من صندوق بريدك."),
+                  dismissButton: .default(Text("حسنًا")) {
                 otpMode = .activate(email: viewModel.email)
             })
         }
