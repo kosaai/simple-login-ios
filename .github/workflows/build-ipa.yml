@@ -1,0 +1,69 @@
+name: Build Arabic IPA
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          set -euo pipefail
+          if [ -d /Applications/Xcode_16.4.app ]; then
+            sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          fi
+          xcodebuild -version
+
+      - name: Build unsigned iOS application
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project SimpleLogin/SimpleLogin.xcodeproj \
+            -scheme SimpleLogin \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/SimpleLoginBuild" \
+            -disableAutomaticPackageResolution \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/SimpleLoginBuild/Build/Products/Release-iphoneos/SimpleLogin.app"
+          test -f "$APP/Info.plist"
+          test -f "$APP/SimpleLogin"
+          test -d "$APP/PlugIns/Keyboard Extension.appex"
+          test -d "$APP/PlugIns/ShareExtension.appex"
+          mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
+          ditto "$APP" "$RUNNER_TEMP/ipa/Payload/SimpleLogin.app"
+          (cd "$RUNNER_TEMP/ipa" && /usr/bin/zip -q -r -y "$GITHUB_WORKSPACE/dist/SimpleLogin-Arabic.ipa" Payload)
+          unzip -tq dist/SimpleLogin-Arabic.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleLogin-Arabic-IPA
+          path: dist/SimpleLogin-Arabic.ipa
+          if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
