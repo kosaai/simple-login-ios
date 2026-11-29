@@ -28,13 +28,13 @@ struct StatsView: View {
     var body: some View {
         VStack {
             HStack {
-                cell(title: "Aliases", description: "All time", count: stats.aliasCount)
-                cell(title: "Forwarded", description: "Last 14 days", count: stats.forwardCount)
+                cell(title: "العناوين البديلة", description: "منذ البداية", count: stats.aliasCount)
+                cell(title: "المحوّلة", description: "آخر ١٤ يومًا", count: stats.forwardCount)
             }
 
             HStack {
-                cell(title: "Replies/send", description: "Last 14 days", count: stats.replyCount)
-                cell(title: "Blocked", description: "Last 14 days", count: stats.blockCount)
+                cell(title: "الردود والمرسلة", description: "آخر ١٤ يومًا", count: stats.replyCount)
+                cell(title: "المحظورة", description: "آخر ١٤ يومًا", count: stats.blockCount)
             }
         }
     }

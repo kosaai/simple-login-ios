@@ -22,7 +22,7 @@ struct UpgradeNeededView: View {
                 .frame(width: min(200, UIScreen.main.minLength / 3))
 
             // swiftlint:disable:next line_length
-            Text("You've reached the limit of free aliases. Become premium user to gain access to all of our features.")
+            Text("بلغت الحد الأقصى للعناوين المجانية. رقِّ حسابك للوصول إلى جميع الميزات.")
                 .fixedSize(horizontal: false, vertical: true)
                 .multilineTextAlignment(.center)
 
@@ -30,12 +30,12 @@ struct UpgradeNeededView: View {
                 ForEach(kPremiumCapacities) {
                     CapacityView(capacity: $0, checkmarkColor: .slPurple)
                 }
-                Text("...and all of our upcoming features.")
+                Text("وجميع الميزات القادمة.")
             }
 
             Spacer()
 
-            PrimaryButton(title: "Upgrade now") {
+            PrimaryButton(title: "الترقية الآن") {
                 if Bundle.main.bundleURL.pathExtension == "appex" {
                     showingAlert = true
                 } else {
@@ -45,9 +45,9 @@ struct UpgradeNeededView: View {
         }
         .padding()
         .alert(isPresented: $showingAlert) {
-            Alert(title: Text("Upgrade now"),
-                  message: Text("Open SimpleLogin application ➝ My account ➝ Upgrade"),
-                  dismissButton: .default(Text("OK")) { onOk?() })
+            Alert(title: Text("الترقية الآن"),
+                  message: Text("افتح التطبيق ← حسابي ← ترقية"),
+                  dismissButton: .default(Text("حسنًا")) { onOk?() })
         }
         .onAppear {
             UIView.appearance(whenContainedInInstancesOf:

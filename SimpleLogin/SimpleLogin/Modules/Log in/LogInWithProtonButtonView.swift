@@ -32,7 +32,7 @@ struct LogInWithProtonButtonView: View {
                     Image("Proton")
                     Spacer()
                 }
-                Text("Log in with Proton")
+                Text("تسجيل الدخول باستخدام بروتون")
                     .font(.headline)
                     .fontWeight(.bold)
                     .foregroundColor(.proton)

@@ -31,7 +31,7 @@ struct SearchAliasesResultView: View {
             if viewModel.aliases.isEmpty,
                !viewModel.isLoading,
                let lastSearchTerm = viewModel.lastSearchTerm {
-                Text("No results for \"\(lastSearchTerm)\"")
+                Text("لا توجد نتائج عن «\(lastSearchTerm)»")
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding()

@@ -68,7 +68,7 @@ struct OtpView: View {
                             .animation(.default, value: viewModel.attempts)
                             .transition(.opacity)
                     } else {
-                        Text("Dummy text")
+                        Text("نص تجريبي")
                             .opacity(0)
                     }
                 }
@@ -155,7 +155,7 @@ struct OtpView: View {
                 Button(action: {
                     viewModel.paste(string: UIPasteboard.general.string)
                 }, label: {
-                    Label("Paste from clipboard", systemImage: "doc.on.clipboard")
+                    Label("لصق من الحافظة", systemImage: "doc.on.clipboard")
                 })
                     .padding()
 
@@ -196,14 +196,14 @@ struct OtpView: View {
         Button(action: {
             mode = nil
         }, label: {
-            Text("Close")
+            Text("إغلاق")
         })
     }
 
     private var reactivateAlert: Alert {
-        Alert(title: Text("Wrong code too many times"),
-              message: Text("The last activation code is disabled. You need to request a new one."),
-              dismissButton: .default(Text("Send me a new code")) { viewModel.reactivate() })
+        Alert(title: Text("تم إدخال رمز خاطئ عدة مرات"),
+              message: Text("أُلغي رمز التفعيل السابق. يجب طلب رمز جديد."),
+              dismissButton: .default(Text("أرسل لي رمزًا جديدًا")) { viewModel.reactivate() })
     }
 }
 
@@ -259,9 +259,9 @@ enum OtpMode {
     var title: String {
         switch self {
         case .logIn:
-            return "Enter OTP code"
+            return "أدخل رمز التحقق"
         case .activate:
-            return "Enter activation code"
+            return "أدخل رمز التفعيل"
         }
     }
 
@@ -270,7 +270,7 @@ enum OtpMode {
         case .logIn:
             return nil
         case .activate(let email):
-            return "Please enter the activation code that we've sent to \(email)"
+            return "يرجى إدخال رمز التفعيل الذي أرسلناه إلى \(email)"
         }
     }
 }

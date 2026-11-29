@@ -24,7 +24,7 @@ struct ApiUrlView: View {
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("Current API URL"),
+                Section(header: Text("رابط واجهة البرمجة الحالي"),
                         footer: warningText) {
                     if isEditing {
                         TextField("", text: $currentApiUrl)
@@ -42,13 +42,13 @@ struct ApiUrlView: View {
                         currentApiUrl = kDefaultApiUrlString
                         save()
                     }, label: {
-                        Text("Reset to default value")
+                        Text("استعادة القيمة الافتراضية")
                             .frame(maxWidth: .infinity)
                             .multilineTextAlignment(.center)
                     })
                 }
             }
-            .navigationBarTitle("API URL", displayMode: .inline)
+            .navigationBarTitle("رابط واجهة البرمجة", displayMode: .inline)
             .navigationBarItems(leading: closeOrCancelButton,
                                 trailing: editOrDoneButton)
         }
@@ -57,13 +57,13 @@ struct ApiUrlView: View {
     }
 
     private var defaultApiUrlView: some View {
-        Text("The default value is ") +
+        Text("القيمة الافتراضية هي ") +
             Text(kDefaultApiUrlString)
             .fontWeight(.bold)
     }
 
     private var warningText: some View {
-        Text("⚠️ Do not change API URL unless you are hosting SimpleLogin with your own server")
+        Text("تحذير: لا تغيّر رابط واجهة البرمجة إلا إذا كنت تستضيف الخدمة على خادمك الخاص.")
         .font(.footnote)
         .foregroundColor(.red)
     }
@@ -77,7 +77,7 @@ struct ApiUrlView: View {
                 presentationMode.wrappedValue.dismiss()
             }
         }, label: {
-            Text(isEditing ? "Cancel" : "Close")
+            Text(isEditing ? "إلغاء" : "إغلاق")
         })
     }
 
@@ -89,7 +89,7 @@ struct ApiUrlView: View {
                 isEditing = true
             }
         }, label: {
-            Text(isEditing ? "Done" : "Edit")
+            Text(isEditing ? "تم" : "تعديل")
         })
     }
 

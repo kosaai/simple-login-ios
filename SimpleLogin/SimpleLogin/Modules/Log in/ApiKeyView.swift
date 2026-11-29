@@ -26,7 +26,7 @@ struct ApiKeyView: View {
             Form {
                 Section(header: Text(""),
                         footer: footerText) {
-                    TextField("Enter API Key", text: $value)
+                    TextField("أدخل مفتاح واجهة البرمجة", text: $value)
                         .disableAutocorrection(true)
                         .autocapitalization(.none)
                 }
@@ -35,18 +35,18 @@ struct ApiKeyView: View {
                     Button(action: {
                         viewModel.checkApiKey(apiKey: ApiKey(value: value))
                     }, label: {
-                        Text("Set API Key")
+                        Text("تعيين مفتاح واجهة البرمجة")
                             .frame(maxWidth: .infinity)
                             .multilineTextAlignment(.center)
                     })
                         .disabled(value.isEmpty)
                 }
             }
-            .navigationBarTitle("Log in using API key", displayMode: .inline)
+            .navigationBarTitle("تسجيل الدخول بمفتاح واجهة البرمجة", displayMode: .inline)
             .navigationBarItems(leading: Button(action: {
                 presentationMode.wrappedValue.dismiss()
             }, label: {
-                Text("Close")
+                Text("إغلاق")
             }))
         }
         .accentColor(.slPurple)
@@ -64,7 +64,7 @@ struct ApiKeyView: View {
 
     private var footerText: some View {
         // swiftlint:disable:next line_length
-        Text("⚠️ API Keys should be kept secret and treated like passwords, they can be used to gain access to your account.")
+        Text("تحذير: احتفظ بمفاتيح واجهة البرمجة سرية مثل كلمات المرور، إذ يمكن استخدامها للوصول إلى حسابك.")
             .foregroundColor(.red)
     }
 }
