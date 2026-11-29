@@ -14,38 +14,38 @@ enum Tip {
     var title: String {
         switch self {
         case .touchId:
-            return "Touch ID"
+            return "بصمة الإصبع"
         case .faceId:
-            return "Face ID"
+            return "بصمة الوجه"
         case .contextMenu:
-            return "Context menu"
+            return "القائمة السياقية"
         case .fullScreen:
-            return "Full screen mode"
+            return "وضع ملء الشاشة"
         case .shareExtension:
-            return "Share extension"
+            return "إضافة المشاركة"
         case .keyboardExtension:
-            return "Keyboard extension"
+            return "إضافة لوحة المفاتيح"
         }
     }
 
     var description: String {
         switch self {
         case .touchId:
-            return "Restrict unwelcome access to your SimpleLogin application on this device with Touch ID."
+            return "احمِ التطبيق من الوصول غير المصرح به باستخدام بصمة الإصبع."
         case .faceId:
-            return "Restrict unwelcome access to your SimpleLogin application on this device with Face ID."
+            return "احمِ التطبيق من الوصول غير المصرح به باستخدام بصمة الوجه."
         case .contextMenu:
             // swiftlint:disable:next line_length
-            return "Quickly take action on an alias by long pressing to reveal extra options.\nTry it with the test alias below 👇"
+            return "اضغط مطولًا على عنوان بديل لعرض خيارات إضافية بسرعة.\nجرّب ذلك على العنوان التجريبي أدناه."
         case .fullScreen:
             // swiftlint:disable:next line_length
-            return "Show your aliases to other people easily without dictating. In alias detail page, either tap on alias or choose \"Enter Full Screen\" option."
+            return "اعرض عنوانك البديل للآخرين بسهولة دون إملائه. اضغط على العنوان في صفحة التفاصيل أو اختر «عرض بملء الشاشة»."
         case .shareExtension:
             // swiftlint:disable:next line_length
-            return "Create aliases on the fly without leaving the current context. Whenever you need to create an alias for a website, simply \"share\" the URL and choose SimpleLogin."
+            return "أنشئ عناوين بديلة دون مغادرة التطبيق الحالي. عند الحاجة إلى عنوان لموقع، شارك رابطه واختر هذا التطبيق."
         case .keyboardExtension:
             // swiftlint:disable:next line_length
-            return "Type your aliases without opening SimpleLogin application. Go to Settings ➝ General ➝ Keyboard ➝ Keyboards to enable SimpleLogin keyboard as well as \"Allow Full Access\""
+            return "اكتب عناوينك البديلة دون فتح التطبيق. انتقل إلى الإعدادات ← عام ← لوحة المفاتيح ← لوحات المفاتيح لتفعيل لوحة المفاتيح ومنحها الوصول الكامل."
         }
     }
 
@@ -54,9 +54,9 @@ enum Tip {
         case .touchId, .faceId, .contextMenu:
             return nil
         case .fullScreen, .shareExtension:
-            return "Try it"
+            return "جرّب الآن"
         case .keyboardExtension:
-            return "Open settings"
+            return "فتح الإعدادات"
         }
     }
 

@@ -46,7 +46,7 @@ private struct DomainNameSection: View {
             VStack(alignment: .leading) {
                 Text(domain.domainName)
                     .font(.title)
-                Text("\(domain.aliasCount) alias(es)")
+                Text("عدد العناوين البديلة: \(domain.aliasCount)")
                     .font(.footnote)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -60,11 +60,11 @@ private struct CatchAllSection: View {
     var body: some View {
         let domain = viewModel.domain
         Section(content: {
-            Toggle("Catch all", isOn: $viewModel.catchAll.animation())
+            Toggle("استقبال جميع العناوين", isOn: $viewModel.catchAll.animation())
                 .toggleStyle(SwitchToggleStyle(tint: .slPurple))
             if viewModel.catchAll {
                 VStack(alignment: .leading) {
-                    Text("Default mailboxes".uppercased())
+                    Text("صناديق البريد الافتراضية".uppercased())
                         .font(.caption2)
                         .fontWeight(.medium)
                         .foregroundColor(.secondary)
@@ -77,10 +77,10 @@ private struct CatchAllSection: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
         }, header: {
-            Text("Auto create/on the fly alias")
+            Text("إنشاء العناوين تلقائيًا")
         }, footer: {
             // swiftlint:disable:next line_length
-            Text("Simply use anything@\(domain.domainName) next time you need an alias: it'll be automatically created the first time it receives an email. To have more fine-grained control, you can also define auto create rules.")
+            Text("استخدم أي عنوان مثل anything@\(domain.domainName) عند الحاجة إلى عنوان بديل، وسيُنشأ تلقائيًا عند استلام أول رسالة. يمكنك أيضًا تحديد قواعد الإنشاء التلقائي للتحكم بدقة أكبر.")
         })
     }
 }
@@ -123,11 +123,11 @@ private struct EditMailboxesView: View {
                 }
             }, header: {
                 if !viewModel.mailboxes.isEmpty {
-                    Text("Default mailboxes")
+                    Text("صناديق البريد الافتراضية")
                 }
             }, footer: {
                 if !viewModel.mailboxes.isEmpty {
-                    PrimaryButton(title: "Save") {
+                    PrimaryButton(title: "حفظ") {
                         viewModel.update(option: .mailboxIds(selectedIds))
                     }
                     .padding(.vertical)
@@ -163,19 +163,19 @@ private struct DefaultDisplayNameSection: View {
                     showingEditAlert = true
                 }
         }, header: {
-            Text("Default display name")
+            Text("الاسم الظاهر الافتراضي")
         }, footer: {
             // swiftlint:disable:next line_length
-            Text("Default display name for aliases created with \(viewModel.domain.domainName) unless overwritten by the alias display name")
+            Text("الاسم الظاهر الافتراضي للعناوين المنشأة باستخدام \(viewModel.domain.domainName) ما لم يُحدد اسم خاص بالعنوان")
         })
     }
 
     private var editDisplayNameConfig: TextFieldAlertConfig {
-        TextFieldAlertConfig(title: "Default display name",
+        TextFieldAlertConfig(title: "الاسم الظاهر الافتراضي",
                              text: viewModel.domain.name,
-                             placeholder: "Ex: John Doe",
+                             placeholder: "مثال: أحمد محمد",
                              autocapitalizationType: .words,
-                             actionTitle: "Save") { newDisplayName in
+                             actionTitle: "حفظ") { newDisplayName in
             viewModel.update(option: .name(newDisplayName))
         }
     }
@@ -189,8 +189,8 @@ private struct EditDisplayNameView: View {
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("Display name"),
-                        footer: Text("You can remove display name by leaving this field blank")) {
+                Section(header: Text("الاسم الظاهر"),
+                        footer: Text("يمكنك إزالة الاسم الظاهر بترك هذا الحقل فارغًا")) {
                     if #available(iOS 15, *) {
                         AutoFocusTextField(text: $displayName)
                             .modifier(ClearButtonModeModifier(mode: .whileEditing))
@@ -222,7 +222,7 @@ private struct EditDisplayNameView: View {
 
     private var cancelButton: some View {
         Button(action: dismiss.callAsFunction) {
-            Text("Cancel")
+            Text("إلغاء")
         }
     }
 
@@ -230,7 +230,7 @@ private struct EditDisplayNameView: View {
         Button(action: {
             viewModel.update(option: .name(displayName.isEmpty ? nil : displayName))
         }, label: {
-            Text("Done")
+            Text("تم")
         })
     }
 }
@@ -240,12 +240,12 @@ private struct RandomPrefixSection: View {
 
     var body: some View {
         Section(content: {
-            Toggle("Enabled", isOn: $viewModel.randomPrefixGeneration)
+            Toggle("مفعّل", isOn: $viewModel.randomPrefixGeneration)
                 .toggleStyle(SwitchToggleStyle(tint: .slPurple))
         }, header: {
-            Text("Random prefix generation")
+            Text("إنشاء بادئة عشوائية")
         }, footer: {
-            Text("Add a random prefix for this domain when creating new aliases")
+            Text("إضافة بادئة عشوائية لهذا النطاق عند إنشاء عناوين جديدة")
         })
     }
 }
@@ -258,7 +258,7 @@ private struct DeletedAliasesSection: View {
             NavigationLink(destination: {
                 DeletedAliasesView(session: viewModel.session, domain: viewModel.domain)
             }, label: {
-                Text("Deleted aliases")
+                Text("العناوين المحذوفة")
             })
         }
     }

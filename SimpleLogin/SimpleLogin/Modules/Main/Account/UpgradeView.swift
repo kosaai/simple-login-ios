@@ -32,11 +32,11 @@ struct UpgradeView: View {
                     .padding(.top)
                 monthlyButton
                     .padding(.vertical)
-                SecondaryButton(title: "Restore purchasse") {
+                SecondaryButton(title: "استعادة المشتريات") {
                     viewModel.restorePurchase()
                 }
                 // swiftlint:disable:next line_length
-                Text("Subscription can be managed and canceled at anytime by going to Settings ➝ Your Apple ID ➝ Subscriptions.")
+                Text("يمكنك إدارة الاشتراك وإلغاؤه في أي وقت من الإعدادات ← حساب آبل ← الاشتراكات.")
                     .font(.callout)
                     .foregroundColor(.secondary)
                     .padding(.vertical)
@@ -45,7 +45,7 @@ struct UpgradeView: View {
             }
             .padding()
         }
-        .navigationBarTitle("Upgrade for more features", displayMode: .inline)
+        .navigationBarTitle("الترقية للحصول على مزيد من الميزات", displayMode: .inline)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(gradientBackground)
         .onAppear {
@@ -62,9 +62,9 @@ struct UpgradeView: View {
         .betterSafariView(urlString: $selectedUrlString)
         .alert(isPresented: $showingThankAlert) {
             Alert(
-                title: Text("Thank you"),
-                message: Text("You are now a premium user 🎉"),
-                dismissButton: .default(Text("Got it 👍")) {
+                title: Text("شكرًا لك"),
+                message: Text("أصبحت الآن مستخدمًا مميزًا"),
+                dismissButton: .default(Text("حسنًا")) {
                     onSubscription()
                     presentationMode.wrappedValue.dismiss()
                 })
@@ -83,7 +83,7 @@ struct UpgradeView: View {
 
     @ViewBuilder
     private var freePlanSection: some View {
-        Text("Your current free plan".uppercased())
+        Text("باقتك المجانية الحالية".uppercased())
             .font(.headline)
             .fontWeight(.medium)
             .padding(.horizontal)
@@ -99,7 +99,7 @@ struct UpgradeView: View {
 
     @ViewBuilder
     private var premiumPlanSection: some View {
-        Text("Go premium for more".uppercased())
+        Text("رقِّ حسابك للحصول على المزيد".uppercased())
             .font(.title3)
             .fontWeight(.heavy)
             .padding([.horizontal, .top])
@@ -111,14 +111,14 @@ struct UpgradeView: View {
             ForEach(kPremiumCapacities) {
                 CapacityView(capacity: $0, checkmarkColor: .slPurple)
             }
-            Text("...and all of our upcoming features.")
+            Text("وجميع الميزات القادمة.")
         }
     }
 
     private var yearlyButton: some View {
         VStack(alignment: .leading) {
             if let yearlySubscription = viewModel.yearlySubscription {
-                PrimaryButton(title: "Subscribe yearly \(yearlySubscription.localizedPrice)/year") {
+                PrimaryButton(title: "اشتراك سنوي \(yearlySubscription.localizedPrice) / سنة") {
                     viewModel.subscribeYearly()
                 }
             } else {
@@ -126,7 +126,7 @@ struct UpgradeView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
-            Text("Save 2 months by subscribing yearly.")
+            Text("وفّر قيمة شهرين بالاشتراك السنوي.")
                 .font(.callout)
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -136,7 +136,7 @@ struct UpgradeView: View {
     private var monthlyButton: some View {
         VStack(alignment: .leading) {
             if let monthlySubscription = viewModel.monthlySubscription {
-                SecondaryButton(title: "Subscribe monthly \(monthlySubscription.localizedPrice)/month") {
+                SecondaryButton(title: "اشتراك شهري \(monthlySubscription.localizedPrice) / شهر") {
                     viewModel.subscribeMonthly()
                 }
             } else {
@@ -144,7 +144,7 @@ struct UpgradeView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
 
-            Text("A cup of ☕ per month to improve your privacy.")
+            Text("بتكلفة كوب قهوة شهريًا لتحسين خصوصيتك.")
                 .font(.callout)
                 .foregroundColor(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -156,7 +156,7 @@ struct UpgradeView: View {
             Button(action: {
                 selectedUrlString = "https://simplelogin.io/terms/"
             }, label: {
-                Text("Terms and condition")
+                Text("الشروط والأحكام")
                     .fontWeight(.semibold)
                     .foregroundColor(.slPurple)
             })
@@ -167,7 +167,7 @@ struct UpgradeView: View {
             Button(action: {
                 selectedUrlString = "https://simplelogin.io/privacy/"
             }, label: {
-                Text("Privacy policy")
+                Text("سياسة الخصوصية")
                     .fontWeight(.semibold)
                     .foregroundColor(.slPurple)
             })

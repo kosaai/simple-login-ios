@@ -17,7 +17,7 @@ struct AboutView: View {
 
     var body: some View {
         Form {
-            Section(header: Text("How it works")) {
+            Section(header: Text("كيف يعمل؟")) {
                 Image("Schema")
                     .resizable()
                     .scaledToFit()
@@ -26,85 +26,85 @@ struct AboutView: View {
                         HowItWorksView()
                     },
                     label: {
-                        Text("More detail")
+                        Text("مزيد من التفاصيل")
                     })
             }
 
             Section {
-                systemImageLabel(title: "Terms and conditions",
+                systemImageLabel(title: "الشروط والأحكام",
                                  systemImageName: "doc.plaintext.fill",
                                  urlString: "https://simplelogin.io/terms/")
 
-                systemImageLabel(title: "Privacy policy",
+                systemImageLabel(title: "سياسة الخصوصية",
                                  systemImageName: "hand.raised.fill",
                                  urlString: "https://simplelogin.io/privacy/")
 
-                systemImageLabel(title: "Security",
+                systemImageLabel(title: "الأمان",
                                  systemImageName: "lock.shield",
                                  urlString: "https://simplelogin.io/security/")
             }
 
             Section {
-                systemImageLabel(title: "Website",
+                systemImageLabel(title: "الموقع الإلكتروني",
                                  systemImageName: "globe",
                                  urlString: "https://simplelogin.io/")
 
-                customImageLabel(title: "Github forum",
+                customImageLabel(title: "منتدى غيت هاب",
                                  imageName: "Github",
                                  urlString: "https://github.com/simple-login/app/discussions")
             }
 
             Section {
-                systemImageLabel(title: "Frequently asked questions",
+                systemImageLabel(title: "الأسئلة الشائعة",
                                  systemImageName: "person.fill.questionmark",
                                  urlString: "https://simplelogin.io/faq/")
 
-                systemImageLabel(title: "Blog",
+                systemImageLabel(title: "المدونة",
                                  systemImageName: "newspaper.fill",
                                  urlString: "https://simplelogin.io/blog/")
 
-                systemImageLabel(title: "Our team",
+                systemImageLabel(title: "فريقنا",
                                  systemImageName: "person.3.fill",
                                  urlString: "https://simplelogin.io/about/")
             }
 
             Section {
-                customImageLabel(title: "Github",
+                customImageLabel(title: "غيت هاب",
                                  imageName: "Github",
                                  urlString: "https://github.com/simple-login/")
 
-                customImageLabel(title: "Twitter",
+                customImageLabel(title: "تويتر",
                                  imageName: "Twitter",
                                  urlString: "https://twitter.com/simplelogin")
 
-                customImageLabel(title: "Reddit",
+                customImageLabel(title: "ريديت",
                                  imageName: "Reddit",
                                  urlString: "https://www.reddit.com/r/Simplelogin/")
 
-                customImageLabel(title: "Product Hunt",
+                customImageLabel(title: "برودكت هنت",
                                  imageName: "ProductHunt",
                                  urlString: "https://www.producthunt.com/posts/simplelogin")
             }
 
             Section(content: {
                 URLButton(urlString: "mailto:support@simplelogin.zendesk.com") {
-                    Label("Email us", systemImage: "envelope.fill")
+                    Label("راسلنا", systemImage: "envelope.fill")
                 }
             }, header: {
-                Text("Have a question?")
+                Text("هل لديك سؤال؟")
             }, footer: {
                 VStack {
-                    Text("Version \(kVersionName) (Build \(kBuildNumber))")
+                    Text("الإصدار \(kVersionName) (البنية \(kBuildNumber))")
                         .fontWeight(.medium)
                     Spacer()
                     // swiftlint:disable:next line_length
-                    Text("SimpleLogin is the product of SimpleLogin SAS, registered in France under the SIREN number 884302134.")
+                    Text("التطبيق من إنتاج شركة سيمبل لوغ إن المسجلة في فرنسا برقم التسجيل 884302134.")
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             })
         }
-        .navigationTitle("About SimpleLogin")
+        .navigationTitle("حول التطبيق")
         .betterSafariView(urlString: $selectedUrlString)
     }
 

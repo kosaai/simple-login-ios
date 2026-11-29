@@ -13,23 +13,23 @@ enum HowItWorkStep {
     var title: String {
         switch self {
         case .one:
-            return "Use email alias everywhere"
+            return "استخدم العناوين البديلة في كل مكان"
         case .two:
-            return "Receive emails safely in your inbox"
+            return "استقبل الرسائل بأمان في صندوق بريدك"
         case .three:
-            return "Send emails anonymously"
+            return "أرسل الرسائل دون كشف بريدك الحقيقي"
         }
     }
 
     var description: String {
         switch self {
         case .one:
-            return "Next time a website asks for your email address, give an alias instead of your real email."
+            return "عندما يطلب موقع بريدك الإلكتروني، استخدم عنوانًا بديلًا بدلًا من بريدك الحقيقي."
         case .two:
-            return "Emails sent to an alias are forwarded to your inbox without the sender knowing anything."
+            return "تُحوّل الرسائل المرسلة إلى العنوان البديل إلى صندوق بريدك دون معرفة المرسل ببريدك الحقيقي."
         case .three:
             // swiftlint:disable:next line_length
-            return "Just hit \"Reply\" if you want to reply to a forwarded email: the reply is sent from your alias and your real email stays hidden.\nYou can also easily send emails from your alias."
+            return "اضغط على «رد» للرد على رسالة محوّلة، وسيُرسل الرد من عنوانك البديل ويبقى بريدك الحقيقي مخفيًا.\nيمكنك أيضًا إرسال رسائل بسهولة من عنوانك البديل."
         }
     }
 
