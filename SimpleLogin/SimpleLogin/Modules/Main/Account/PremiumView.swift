@@ -11,7 +11,7 @@ struct PremiumView: View {
     var body: some View {
         ScrollView {
             VStack {
-                Text("Your current premium plan".uppercased())
+                Text("باقتك المميزة الحالية".uppercased())
                     .font(.title3)
                     .fontWeight(.heavy)
                     .padding([.horizontal, .top])
@@ -23,11 +23,11 @@ struct PremiumView: View {
                     ForEach(kCapacities) {
                         CapacityView(capacity: $0, checkmarkColor: .slPurple)
                     }
-                    Text("...and all of our upcoming features.")
+                    Text("وجميع الميزات القادمة.")
                 }
             }
         }
-        .navigationBarTitle("Premium plan", displayMode: .inline)
+        .navigationBarTitle("الباقة المميزة", displayMode: .inline)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(gradientBackground)
     }

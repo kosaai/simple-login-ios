@@ -31,15 +31,15 @@ struct CustomDomainsView: View {
                     domainView(for: domain)
                 }
             }, footer: {
-                Text("To add new domains, please use our web application.")
+                Text("لإضافة نطاقات جديدة، استخدم تطبيق الويب.")
             })
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Custom domains")
+        .navigationTitle("النطاقات المخصصة")
         .emptyPlaceholder(isEmpty: viewModel.noDomains) {
             DetailPlaceholderView(systemIconName: "globe",
                                   // swiftlint:disable:next line_length
-                                  message: "You currently don't have any custom domains. You can only add custom domains using our web app.")
+                                  message: "ليس لديك نطاقات مخصصة حاليًا. يمكنك إضافتها من تطبيق الويب فقط.")
                 .padding(.horizontal)
         }
         .task { await viewModel.refresh(force: false) }
@@ -69,13 +69,13 @@ struct CustomDomainsView: View {
 
     private var unverifiedDomainAlert: Alert {
         guard let selectedUnverifiedDomain = selectedUnverifiedDomain else {
-            return .init(title: Text("selectedUnverifiedDomain is nil"),
+            return .init(title: Text("لم يُحدد نطاق غير موثق"),
                          message: nil,
                          dismissButton: .cancel())
         }
-        return .init(title: Text("\(selectedUnverifiedDomain.domainName) is not verified"),
-                     message: Text("You can only verify this domain in our web app"),
-                     dismissButton: .default(Text("OK")))
+        return .init(title: Text("النطاق \(selectedUnverifiedDomain.domainName) غير موثق"),
+                     message: Text("يمكنك التحقق من هذا النطاق عبر تطبيق الويب فقط"),
+                     dismissButton: .default(Text("حسنًا")))
     }
 }
 
@@ -88,7 +88,7 @@ private struct DomainView: View {
                 Text(domain.domainName)
                     .fontWeight(.semibold)
                     .foregroundColor(domain.verified ? .primary : .secondary)
-                Text("\(domain.relativeCreationDateString) • \(domain.aliasCount) alias(es)")
+                Text("\(domain.relativeCreationDateString) • عدد العناوين البديلة: \(domain.aliasCount)")
                     .font(.caption)
                     .foregroundColor(.secondary)
             }

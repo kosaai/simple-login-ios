@@ -19,7 +19,7 @@ struct DeletedAliasesView: View {
     var body: some View {
         Form {
             if viewModel.noAliases {
-                Text("No deleted aliases")
+                Text("لا توجد عناوين محذوفة")
                     .font(.body.italic())
                     .foregroundColor(.secondary)
             } else {
@@ -35,7 +35,7 @@ struct DeletedAliasesView: View {
                         }
                     }
                 }, header: {
-                    Text("\(viewModel.deletedAliases.count) deleted alias(es)")
+                    Text("عدد العناوين المحذوفة: \(viewModel.deletedAliases.count)")
                 })
             }
         }

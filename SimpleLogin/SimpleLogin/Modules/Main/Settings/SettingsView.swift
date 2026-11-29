@@ -27,7 +27,7 @@ struct SettingsView: View {
                 RateAndTipsSection()
                 AboutSection(showingAboutView: $showingAboutView)
             }
-            .navigationTitle("Settings")
+            .navigationTitle("الإعدادات")
             .onAppear {
                 if UIDevice.current.userInterfaceIdiom != .phone, !showingAboutView {
                     showingAboutView = true
@@ -56,7 +56,7 @@ private struct BiometricAuthenticationSection: View {
                 VStack {
                     Toggle(isOn: $ultraProtectionEnabled) {
                         Label {
-                            Text("Ultra-protection")
+                            Text("حماية مشددة")
                         } icon: {
                             if #available(iOS 15, *) {
                                 Image(systemName: "bolt.shield")
@@ -67,7 +67,7 @@ private struct BiometricAuthenticationSection: View {
                     }
                     .toggleStyle(SwitchToggleStyle(tint: .slPurple))
 
-                    Text("Request local authentication everytime the app goes in foreground")
+                    Text("طلب المصادقة المحلية عند العودة إلى التطبيق")
                         .font(.caption)
                         .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -75,9 +75,9 @@ private struct BiometricAuthenticationSection: View {
                 }
             }
         }, header: {
-            Text("Local authentication")
+            Text("المصادقة المحلية")
         }, footer: {
-            Text("Restrict unwelcome access to your SimpleLogin application on this device")
+            Text("منع الوصول غير المصرح به إلى التطبيق على هذا الجهاز")
         })
     }
 }
@@ -89,14 +89,14 @@ private struct LocalSettingsSection: View {
 
     var body: some View {
         Section {
-            Toggle("Haptic feedback", isOn: $hapticEffectEnabled)
+            Toggle("الاستجابة اللمسية", isOn: $hapticEffectEnabled)
                 .toggleStyle(SwitchToggleStyle(tint: .slPurple))
 
             VStack {
-                Toggle("Force dark mode", isOn: $forceDarkMode)
+                Toggle("فرض الوضع الداكن", isOn: $forceDarkMode)
                     .toggleStyle(SwitchToggleStyle(tint: .slPurple))
 
-                Text("You need to restart the application for this option to take effect")
+                Text("أعد تشغيل التطبيق لتفعيل هذا الخيار")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -133,7 +133,7 @@ private struct AliasDisplayModeSection: View {
                 }
             }
         }, header: {
-            Text("Alias display mode")
+            Text("طريقة عرض العناوين البديلة")
         })
         .onChange(of: aliasDisplayMode) { _ in
             showingSampleData = true
@@ -147,7 +147,7 @@ private struct KeyboardExtensionSection: View {
     @State private var showingExplanation = false
 
     var body: some View {
-        Section(header: Text("Keyboard extension"),
+        Section(header: Text("إضافة لوحة المفاتيح"),
                 footer: footerView) {
             Picker(selection: $keyboardExtensionMode,
                    label: Text(keyboardExtensionMode.title)) {
@@ -166,12 +166,12 @@ private struct KeyboardExtensionSection: View {
     private var footerView: some View {
         VStack {
             // swiftlint:disable:next line_length
-            Text("You need to enable and give the keyboard full access in order to use it.\nGo to Settings ➝ General ➝ Keyboard ➝ Keyboards.")
+            Text("يجب تفعيل لوحة المفاتيح ومنحها الوصول الكامل لاستخدامها.\nانتقل إلى الإعدادات ← عام ← لوحة المفاتيح ← لوحات المفاتيح.")
             HStack {
                 Button(action: {
                     UIApplication.shared.openSettings()
                 }, label: {
-                    Text("Open Settings")
+                    Text("فتح الإعدادات")
                         .fontWeight(.medium)
                         .foregroundColor(.slPurple)
                 })
@@ -181,7 +181,7 @@ private struct KeyboardExtensionSection: View {
                 Button(action: {
                     showingExplanation = true
                 }, label: {
-                    Text("Why full access?")
+                    Text("لماذا الوصول الكامل؟")
                         .fontWeight(.medium)
                         .foregroundColor(.slPurple)
                 })
@@ -201,27 +201,27 @@ private struct KeyboardFullAccessExplanationView: View {
                 VStack {
                     // swiftlint:disable line_length
                     Text("""
-        Most of the functionalities of this application are based on making requests to our server. Every request is attached with an API key in order for our server to authenticate you.
+        تعتمد معظم وظائف التطبيق على إرسال طلبات إلى خادمنا. يرفق مفتاح واجهة البرمجة بكل طلب للتحقق من هويتك.
 
-        When you successfully log in, our server sends a valid API key to the application. The application then saves this API key to a Keychain Group in order to reuse it without asking you to authenticate again.
+        عند تسجيل الدخول بنجاح، يرسل الخادم مفتاحًا صالحًا ويحفظه التطبيق في مجموعة سلسلة المفاتيح لإعادة استخدامه دون طلب المصادقة مرة أخرى.
 
-        The keyboard extension needs to use the API key saved in Keychain Group by the host application to make requests by itself (get the list of aliases and create new aliases). Such access to Keychain Group and requests require full access. The keyboard extension does not record nor share anything you type.
+        تحتاج إضافة لوحة المفاتيح إلى الوصول إلى المفتاح المحفوظ لإرسال الطلبات بنفسها، مثل عرض العناوين البديلة وإنشاء عناوين جديدة. يتطلب ذلك الوصول الكامل. لا تسجل لوحة المفاتيح ما تكتبه ولا تشاركه.
 
-        More technical information [here]( https://developer.apple.com/documentation/uikit/keyboards_and_input/creating_a_custom_keyboard/configuring_open_access_for_a_custom_keyboard).
+        معلومات تقنية إضافية [هنا](https://developer.apple.com/documentation/uikit/keyboards_and_input/creating_a_custom_keyboard/configuring_open_access_for_a_custom_keyboard).
         """)
                     // swiftlint:enable line_length
                     HStack {
-                        Text("Need more information?")
+                        Text("هل تحتاج إلى مزيد من المعلومات؟")
                         URLButton(urlString: "mailto:support@simplelogin.zendesk.com",
                                   foregroundColor: .slPurple) {
-                            Label("Email us", systemImage: "envelope.fill")
+                            Label("راسلنا", systemImage: "envelope.fill")
                         }
                     }
                     .padding(.top)
                 }
                     .padding()
             }
-            .navigationTitle("Why full access?")
+            .navigationTitle("لماذا الوصول الكامل؟")
             .navigationBarItems(leading: closeButton)
         }
     }
@@ -230,7 +230,7 @@ private struct KeyboardFullAccessExplanationView: View {
         Button(action: {
             presentationMode.wrappedValue.dismiss()
         }, label: {
-            Text("Close")
+            Text("إغلاق")
         })
     }
 }
@@ -240,7 +240,7 @@ private struct RateAndTipsSection: View {
         Section {
             Button(action: openAppStore) {
                 Label(title: {
-                    Text("Rate & review on App Store")
+                    Text("تقييم التطبيق في متجر التطبيقات")
                         .foregroundColor(Color(.label))
                 }, icon: {
                     Text("🌟")
@@ -251,7 +251,7 @@ private struct RateAndTipsSection: View {
                 TipsView(isFirstTime: false)
             }, label: {
                 Label(title: {
-                    Text("Tips")
+                    Text("نصائح")
                 }, icon: {
                     Text("💡")
                 })
@@ -277,7 +277,7 @@ private struct AboutSection: View {
                     AboutView()
                 },
                 label: {
-                    Label("About SimpleLogin", systemImage: "info.circle")
+                    Label("حول التطبيق", systemImage: "info.circle")
                 })
         }
     }
@@ -289,9 +289,9 @@ enum AliasDisplayMode: Int, CaseIterable {
 
     var description: String {
         switch self {
-        case .default: return "Default"
-        case .comfortable: return "Comfortable"
-        case .compact: return "Compact"
+        case .default: return "افتراضي"
+        case .comfortable: return "مريح"
+        case .compact: return "مدمج"
         }
     }
 }

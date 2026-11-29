@@ -34,7 +34,7 @@ struct MailboxesView: View {
                             mailboxToBeDeleted: $mailboxToBeDeleted,
                             mailbox: mailbox)
             }
-            .navigationBarTitle("Mailboxes")
+            .navigationBarTitle("صناديق البريد")
         }
         .animation(.default, value: viewModel.mailboxes.count)
         .listStyle(InsetGroupedListStyle())
@@ -65,28 +65,28 @@ struct MailboxesView: View {
 
     private var deletionAlert: Alert {
         guard let mailboxToBeDeleted = mailboxToBeDeleted else {
-            return .init(title: Text("mailboxToBeDeleted is nil"),
+            return .init(title: Text("لم يُحدد صندوق بريد للحذف"),
                          message: nil,
                          dismissButton: .cancel())
         }
-        let deleteButton = Alert.Button.destructive(Text("Yes, delete this mailbox")) {
+        let deleteButton = Alert.Button.destructive(Text("نعم، احذف صندوق البريد")) {
             viewModel.delete(mailbox: mailboxToBeDeleted)
         }
-        return .init(title: Text("Delete \(mailboxToBeDeleted.email)?"),
+        return .init(title: Text("حذف \(mailboxToBeDeleted.email)؟"),
                      // swiftlint:disable:next line_length
-                     message: Text("Aliases associated with this mailbox will also be deleted. This operation is irreversible. Please confirm."),
+                     message: Text("ستُحذف أيضًا العناوين البديلة المرتبطة بصندوق البريد هذا. لا يمكن التراجع عن العملية. يرجى التأكيد."),
                      primaryButton: .cancel(),
                      secondaryButton: deleteButton)
     }
 
     private var addMailboxConfig: TextFieldAlertConfig {
-        TextFieldAlertConfig(title: "New mailbox",
-                             message: "A verification email will be sent to this email address",
-                             placeholder: "Ex: john.doe@example.com",
+        TextFieldAlertConfig(title: "صندوق بريد جديد",
+                             message: "ستُرسل رسالة تحقق إلى هذا البريد الإلكتروني",
+                             placeholder: "مثال: john.doe@example.com",
                              keyboardType: .emailAddress,
                              autocapitalizationType: .none,
                              clearButtonMode: .never,
-                             actionTitle: "Submit") { newMailbox in
+                             actionTitle: "إرسال") { newMailbox in
             if let newMailbox = newMailbox {
                 viewModel.addMailbox(email: newMailbox)
             }
@@ -107,7 +107,7 @@ private struct MailboxView: View {
                         Button(action: {
                             viewModel.makeDefault(mailbox: mailbox)
                         }, label: {
-                            Text("Set as default")
+                            Text("تعيين كافتراضي")
                         })
                     }
                 }
@@ -125,7 +125,7 @@ private struct MailboxView: View {
                     Text(mailbox.email)
                         .fontWeight(.semibold)
                         .foregroundColor(mailbox.verified ? .primary : .secondary)
-                    Text("\(mailbox.relativeCreationDateString) • \(mailbox.aliasCount) alias(es)")
+                    Text("\(mailbox.relativeCreationDateString) • عدد العناوين البديلة: \(mailbox.aliasCount)")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -133,7 +133,7 @@ private struct MailboxView: View {
                 Spacer()
 
                 if mailbox.default {
-                    LabelText(text: "Default")
+                    LabelText(text: "افتراضي")
                 }
 
                 if !mailbox.verified {

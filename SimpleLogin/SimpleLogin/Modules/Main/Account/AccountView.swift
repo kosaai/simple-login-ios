@@ -55,7 +55,7 @@ struct AccountView: View {
                 .refreshable { await viewModel.refresh(force: true) }
                 .ignoresSafeArea(.keyboard)
                 .environmentObject(viewModel)
-                .navigationTitle("My Account")
+                .navigationTitle("حسابي")
                 .navigationBarItems(trailing: trailingButton)
                 .onAppear {
                     if upgradeNeeded, !showingUpgradeView {
@@ -121,7 +121,7 @@ struct AccountView: View {
                     Button(action: {
                         showingPremiumView = true
                     }, label: {
-                        Text("Premium")
+                        Text("مميز")
                     })
                 })
         } else {
@@ -139,7 +139,7 @@ struct AccountView: View {
                     Button(action: {
                         showingUpgradeView = true
                     }, label: {
-                        Text("Upgrade")
+                        Text("ترقية")
                     })
                 })
         }
@@ -205,12 +205,12 @@ private struct UserInfoSection: View {
                 Button(action: {
                     showingPhotoPicker = true
                 }, label: {
-                    Label("Upload new profile photo", systemImage: "square.and.arrow.up")
+                    Label("رفع صورة شخصية جديدة", systemImage: "square.and.arrow.up")
                 })
 
                 if viewModel.userInfo.profilePictureUrl != nil {
                     Button(role: .destructive, action: viewModel.removeProfilePhoto) {
-                        Label("Remove profile photo", systemImage: "trash")
+                        Label("إزالة الصورة الشخصية", systemImage: "trash")
                     }
                 }
             }
@@ -220,9 +220,9 @@ private struct UserInfoSection: View {
                     showingEditNameAlert = true
                 }, label: {
                     if #available(iOS 15, *) {
-                        Label("Edit display name", systemImage: "person.text.rectangle")
+                        Label("تعديل الاسم الظاهر", systemImage: "person.text.rectangle")
                     } else {
-                        Label("Edit display name", systemImage: "square.and.at.rectangle")
+                        Label("تعديل الاسم الظاهر", systemImage: "square.and.at.rectangle")
                     }
                 })
             }
@@ -233,21 +233,21 @@ private struct UserInfoSection: View {
     }
 
     private var settingsAlert: Alert {
-        Alert(title: Text("Please allow access to photo library"),
+        Alert(title: Text("يرجى السماح بالوصول إلى مكتبة الصور"),
               message: nil,
-              primaryButton: .default(Text("Open Settings")) {
+              primaryButton: .default(Text("فتح الإعدادات")) {
             viewModel.openAppSettings()
         },
               secondaryButton: .cancel())
     }
 
     private var editNameConfig: TextFieldAlertConfig {
-        TextFieldAlertConfig(title: "Edit display name",
+        TextFieldAlertConfig(title: "تعديل الاسم الظاهر",
                              text: viewModel.userInfo.name,
                              keyboardType: .default,
                              autocapitalizationType: .words,
                              clearButtonMode: .always,
-                             actionTitle: "Save") { newDisplayName in
+                             actionTitle: "حفظ") { newDisplayName in
             viewModel.updateDisplayName(newDisplayName ?? "")
         }
     }
@@ -257,9 +257,9 @@ private struct NewslettersSection: View {
     @EnvironmentObject private var viewModel: AccountViewModel
 
     var body: some View {
-        Section(footer: Text("We will occasionally send you emails with new feature announcements")) {
+        Section(footer: Text("سنرسل إليك من حين لآخر رسائل حول الميزات الجديدة")) {
             Toggle(isOn: $viewModel.notification) {
-                Label("Newsletters", systemImage: "newspaper")
+                Label("النشرات الإخبارية", systemImage: "newspaper")
             }
             .toggleStyle(SwitchToggleStyle(tint: .slPurple))
         }
@@ -270,10 +270,10 @@ private struct AliasesSection: View {
     @EnvironmentObject private var viewModel: AccountViewModel
 
     var body: some View {
-        Section(header: Text("Aliases")) {
+        Section(header: Text("العناوين البديلة")) {
             // Random mode
             VStack {
-                Text("Random mode")
+                Text("الوضع العشوائي")
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Picker(selection: $viewModel.randomMode,
@@ -286,7 +286,7 @@ private struct AliasesSection: View {
                        .pickerStyle(SegmentedPickerStyle())
                        .disabled(viewModel.isLoading)
 
-                Text("Ex: \(viewModel.randomMode.example)")
+                Text("مثال: \(viewModel.randomMode.example)")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -294,7 +294,7 @@ private struct AliasesSection: View {
 
             // Default domain
             VStack(alignment: .leading) {
-                Text("Default domain for random aliases")
+                Text("النطاق الافتراضي للعناوين العشوائية")
                 NavigationLink(destination: {
                     UsableDomainsView(selectedUsableDomain: $viewModel.randomAliasDefaultDomain,
                                       usableDomains: viewModel.usableDomains)
@@ -309,7 +309,7 @@ private struct AliasesSection: View {
 
             // Random alias suffix
             VStack {
-                Text("Random alias suffix")
+                Text("لاحقة العنوان العشوائي")
                     .frame(maxWidth: .infinity, alignment: .leading)
 
                 Picker(selection: $viewModel.randomAliasSuffix,
@@ -322,7 +322,7 @@ private struct AliasesSection: View {
                        .pickerStyle(SegmentedPickerStyle())
                        .disabled(viewModel.isLoading)
 
-                Text("Ex: \(viewModel.randomAliasSuffix.example)")
+                Text("مثال: \(viewModel.randomAliasSuffix.example)")
                     .font(.caption)
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -358,7 +358,7 @@ private struct SenderFormatSection: View {
                     }
             })
         }, header: {
-            Text("Sender address format")
+            Text("تنسيق عنوان المرسل")
         }, footer: {
             Text(footerAttributedString)
         })
@@ -366,7 +366,7 @@ private struct SenderFormatSection: View {
 
     private var footerAttributedString: AttributedString {
         // swiftlint:disable:next line_length
-        var attributedString = AttributedString("John Doe who uses john.doe@example.com to send you an email, how would you like to format his email?")
+        var attributedString = AttributedString("إذا أرسل إليك أحمد رسالة من john.doe@example.com، كيف تريد تنسيق عنوانه؟")
         if let range = attributedString.range(of: "john.doe@example.com") {
             attributedString[range].foregroundColor = .accentColor
         }
@@ -389,14 +389,14 @@ private struct DeleteAccountSection: View {
                         openURL(url)
                     }
                 }, label: {
-                    Text("Delete account")
+                    Text("حذف الحساب")
                         .foregroundColor(.red)
                 })
             }
         }, header: {
-            Text("Account Deletion")
+            Text("حذف الحساب")
         }, footer: {
-            Text("If SimpleLogin isn't the right fit for you, you can simply delete your account.")
+            Text("إذا لم يناسبك التطبيق، يمكنك حذف حسابك.")
         })
     }
 }
@@ -416,29 +416,29 @@ private struct ConnectToProtonSection: View {
                 }
             }, label: {
                 Label(protonAddress == nil ?
-                      "Connect with Proton" : "Unlink account",
+                      "الربط مع بروتون" : "إلغاء ربط الحساب",
                       image: "Proton")
             })
             .foregroundColor(.proton)
         }, header: {
-            Text("Connect with Proton")
+            Text("الربط مع بروتون")
         }, footer: {
             if let protonAddress = protonAddress {
-                Text("Your account is currently linked to the Proton account ") +
+                Text("حسابك مرتبط حاليًا بحساب بروتون ") +
                 Text(protonAddress)
                     .fontWeight(.bold)
             } else {
                 Text("""
-You can connect your Proton and SimpleLogin accounts.
-You can then quickly log in to your SimpleLogin account using the Proton one.
-If you have Proton Unlimited, Business or Visionary, you can have SimpleLogin premium for free.
+يمكنك ربط حساب بروتون بحسابك في التطبيق.
+بعد ذلك يمكنك تسجيل الدخول بسرعة باستخدام حساب بروتون.
+إذا كنت مشتركًا في إحدى باقات بروتون غير المحدودة أو الأعمال أو الرؤية، يمكنك الحصول على الباقة المميزة مجانًا.
 """)
             }
         })
         .alert(isPresented: $showingAlert) {
-            Alert(title: Text("Please confirm"),
-                  message: Text("Unlink from \(protonAddress ?? "")?"),
-                  primaryButton: .default(Text("Unlink"), action: action),
+            Alert(title: Text("يرجى التأكيد"),
+                  message: Text("إلغاء الربط مع \(protonAddress ?? "")؟"),
+                  primaryButton: .default(Text("إلغاء الربط"), action: action),
                   secondaryButton: .cancel())
         }
     }
@@ -455,15 +455,15 @@ private struct LogOutSection: View {
                 Vibration.rigid.vibrate(fallBackToOldSchool: true)
                 isShowingAlert = true
             }, label: {
-                Text("Log out")
+                Text("تسجيل الخروج")
                     .foregroundColor(.red)
             })
                 .disabled(viewModel.isLoading)
                 .opacity(viewModel.isLoading ? 0.5 : 1.0)
                 .alert(isPresented: $isShowingAlert) {
-                    Alert(title: Text("You will be logged out"),
-                          message: Text("Please confirm"),
-                          primaryButton: .destructive(Text("Yes, log me out"), action: onLogOut),
+                    Alert(title: Text("سيتم تسجيل خروجك"),
+                          message: Text("يرجى التأكيد"),
+                          primaryButton: .destructive(Text("نعم، سجّل خروجي"), action: onLogOut),
                           secondaryButton: .cancel())
                 }
         }
@@ -479,7 +479,7 @@ private struct EditDisplayNameView: View {
     var body: some View {
         NavigationView {
             Form {
-                Section(header: Text("Display name")) {
+                Section(header: Text("الاسم الظاهر")) {
                     if #available(iOS 15, *) {
                         AutoFocusTextField(text: $displayName)
                     } else {
@@ -503,7 +503,7 @@ private struct EditDisplayNameView: View {
         Button(action: {
             presentationMode.wrappedValue.dismiss()
         }, label: {
-            Text("Cancel")
+            Text("إلغاء")
         })
     }
 
@@ -512,7 +512,7 @@ private struct EditDisplayNameView: View {
             onEnterDisplayName(displayName)
             presentationMode.wrappedValue.dismiss()
         }, label: {
-            Text("Done")
+            Text("تم")
         })
     }
 }
