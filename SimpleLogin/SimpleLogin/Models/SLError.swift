@@ -18,17 +18,17 @@ enum SLError: Error {
     var localizedDescription: String {
         switch self {
         case .emptyClipboard:
-            return "Empty clipboard"
+            return "الحافظة فارغة"
         case .invalidApiUrl(let urlString):
-            return "Invalid API URL: \(urlString)"
+            return "رابط واجهة البرمجة غير صالح: \(urlString)"
         case .invalidValidationCodeSyntax:
-            return "Invalid validation code syntax"
+            return "صيغة رمز التحقق غير صالحة"
         case .missingApiKey:
-            return "Missing API Key"
+            return "مفتاح واجهة البرمجة مفقود"
         case .contactExists:
-            return "Contact already exists"
+            return "جهة الاتصال موجودة بالفعل"
         case .unknown:
-            return "Unknown error"
+            return "خطأ غير معروف"
         }
     }
 }

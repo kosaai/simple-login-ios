@@ -10,9 +10,9 @@ import SwiftUI
 
 extension Alert {
     static func deleteConfirmation(alias: Alias, onDelete: @escaping () -> Void) -> Alert {
-        Alert(title: Text("Delete \(alias.email)?"),
-              message: Text("This can not be undone. Please confirm"),
-              primaryButton: .destructive(Text("Yes, delete this alias"), action: onDelete),
+        Alert(title: Text("حذف \(alias.email)؟"),
+              message: Text("لا يمكن التراجع عن هذا الإجراء. يرجى التأكيد."),
+              primaryButton: .destructive(Text("نعم، احذف العنوان البديل"), action: onDelete),
               secondaryButton: .cancel())
     }
 }

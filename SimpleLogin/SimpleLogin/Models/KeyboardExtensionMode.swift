@@ -13,9 +13,9 @@ enum KeyboardExtensionMode: Int, CaseIterable {
     var title: String {
         switch self {
         case .pinned:
-            return "Pinned alises"
+            return "العناوين المثبتة"
         case .all:
-            return "All aliases"
+            return "جميع العناوين البديلة"
         }
     }
 }

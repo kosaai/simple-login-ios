@@ -9,34 +9,34 @@ import SwiftUI
 
 extension Label where Title == Text, Icon == Image {
     static var activate: Label {
-        Label("Activate", systemImage: "checkmark.circle")
+        Label("تفعيل", systemImage: "checkmark.circle")
     }
 
     static var copy: Label {
-        Label("Copy", systemImage: "doc.on.doc")
+        Label("نسخ", systemImage: "doc.on.doc")
     }
 
     static var deactivate: Label {
-        Label("Deactivate", systemImage: "circle.dashed")
+        Label("تعطيل", systemImage: "circle.dashed")
     }
 
     static var delete: Label {
-        Label("Delete", systemImage: "trash")
+        Label("حذف", systemImage: "trash")
     }
 
     static var enterFullScreen: Label {
-        Label("Enter Full Screen", systemImage: "iphone")
+        Label("عرض بملء الشاشة", systemImage: "iphone")
     }
 
     static var pin: Label {
-        Label("Pin", systemImage: "bookmark")
+        Label("تثبيت", systemImage: "bookmark")
     }
 
     static var contacts: Label {
-        Label("Contacts", systemImage: "paperplane")
+        Label("جهات الاتصال", systemImage: "paperplane")
     }
 
     static var unpin: Label {
-        Label("Unpin", systemImage: "bookmark.slash")
+        Label("إلغاء التثبيت", systemImage: "bookmark.slash")
     }
 }

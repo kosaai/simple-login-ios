@@ -30,10 +30,10 @@ final class LocalAuthenticator: ObservableObject {
         guard !isBiometricallyAuthenticating else { return }
         isBiometricallyAuthenticating = true
         let context = LAContext()
-        context.localizedFallbackTitle = "Or use your passcode"
+        context.localizedFallbackTitle = "أو استخدم رمز الدخول"
         let reason = biometricAuthEnabled ?
-        "Please authenticate to activate \(biometryType.description)" :
-        "Please authenticate to deactivate \(biometryType.description)"
+        "يرجى المصادقة لتفعيل \(biometryType.description)" :
+        "يرجى المصادقة لتعطيل \(biometryType.description)"
         context.evaluatePolicy(.deviceOwnerAuthentication,
                                localizedReason: reason) { [weak self] success, error in
             guard let self = self else { return }
@@ -43,8 +43,8 @@ final class LocalAuthenticator: ObservableObject {
                 }
                 if success {
                     self.message = self.biometricAuthEnabled ?
-                    "\(self.biometryType.description) activated" :
-                    "\(self.biometryType.description) deactivated"
+                    "تم تفعيل \(self.biometryType.description)" :
+                    "تم تعطيل \(self.biometryType.description)"
                     return
                 }
 
@@ -58,10 +58,10 @@ final class LocalAuthenticator: ObservableObject {
 extension LABiometryType: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .none: return "Biometric authentication not supported"
-        case .touchID: return "Touch ID"
-        case .faceID: return "Face ID"
-        @unknown default: return "Unknown biometric type"
+        case .none: return "المصادقة الحيوية غير مدعومة"
+        case .touchID: return "بصمة الإصبع"
+        case .faceID: return "بصمة الوجه"
+        @unknown default: return "نوع المصادقة الحيوية غير معروف"
         }
     }
 

@@ -27,10 +27,10 @@ extension ActivityAction {
 
     var title: String {
         switch self {
-        case .forward: return "Forward"
-        case .reply: return "Reply"
-        case .block: return "Block"
-        case .bounced: return "Bounced"
+        case .forward: return "تحويل"
+        case .reply: return "رد"
+        case .block: return "حظر"
+        case .bounced: return "مرتدة"
         }
     }
 }
