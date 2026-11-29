@@ -12,7 +12,7 @@ struct HowItWorksView: View {
         ScrollView(.vertical, showsIndicators: false) {
             VStack(spacing: 20) {
                 VStack {
-                    Text("Shield your inbox with email aliases")
+                    Text("احمِ صندوق بريدك باستخدام العناوين البديلة")
                         .font(.callout)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.secondary)
@@ -25,7 +25,7 @@ struct HowItWorksView: View {
             .padding(.top, 20)
             .padding()
         }
-        .navigationTitle("How it works")
+        .navigationTitle("كيف يعمل؟")
         .navigationBarTitleDisplayMode(.inline)
     }
 }

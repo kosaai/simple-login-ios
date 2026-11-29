@@ -40,9 +40,11 @@ final class SearchAliasesViewController: BaseViewController {
         super.viewDidLoad()
         let searchBar = UISearchBar()
         searchBar.delegate = self
-        searchBar.placeholder = "Search"
+        searchBar.placeholder = "بحث"
         searchBar.becomeFirstResponder()
         searchBar.showsCancelButton = true
+        searchBar.semanticContentAttribute = .forceRightToLeft
+        searchBar.searchTextField.semanticContentAttribute = .forceLeftToRight
         searchBar.autocapitalizationType = .none
         navigationItem.titleView = searchBar
         navigationItem.hidesSearchBarWhenScrolling = false
@@ -57,7 +59,9 @@ final class SearchAliasesViewController: BaseViewController {
             },
             onUpdate: onUpdateAlias,
             onDelete: onDeleteAlias)
-        let hostingController = UIHostingController(rootView: searchAliasesResultView)
+        let hostingController = UIHostingController(rootView: searchAliasesResultView
+            .environment(\.layoutDirection, .rightToLeft)
+            .environment(\.locale, Locale(identifier: "ar")))
         addChild(hostingController)
         hostingController.view.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(hostingController.view)
@@ -88,11 +92,13 @@ final class SearchAliasesViewController: BaseViewController {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button(action: dismissPresentedViewController) {
-                        Text("Close")
+                        Text("إغلاق")
                     }
                 }
             }
-        let hostingController = UIHostingController(rootView: aliasDetailView)
+        let hostingController = UIHostingController(rootView: aliasDetailView
+            .environment(\.layoutDirection, .rightToLeft)
+            .environment(\.locale, Locale(identifier: "ar")))
         let navVC = UINavigationController(rootViewController: hostingController)
         present(navVC, animated: true)
     }
@@ -105,11 +111,13 @@ final class SearchAliasesViewController: BaseViewController {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button(action: dismissPresentedViewController) {
-                        Text("Close")
+                        Text("إغلاق")
                     }
                 }
             }
-        let hostingController = UIHostingController(rootView: aliasContactsView)
+        let hostingController = UIHostingController(rootView: aliasContactsView
+            .environment(\.layoutDirection, .rightToLeft)
+            .environment(\.locale, Locale(identifier: "ar")))
         let navVC = UINavigationController(rootViewController: hostingController)
         present(navVC, animated: true)
     }

@@ -45,6 +45,7 @@ struct EmailPasswordView: View {
                                     invalidEmail = false
                                 }
                             }
+                            .environment(\.layoutDirection, .leftToRight)
                             .textContentType(.username)
                             .keyboardType(.emailAddress)
                             .autocapitalization(.none)

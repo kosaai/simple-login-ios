@@ -109,6 +109,7 @@ private struct ContentView: View {
         Section(content: {
             VStack(alignment: .leading) {
                 TextField("بادئة مخصصة", text: $viewModel.prefix.animation())
+                    .environment(\.layoutDirection, .leftToRight)
                     .textFieldStyle(.roundedBorder)
                     .labelsHidden()
                     .autocapitalization(.none)

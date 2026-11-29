@@ -19,17 +19,17 @@ struct TipsView: View {
             VStack(spacing: 20) {
                 VStack {
                     if isFirstTime {
-                        Text("👋 Welcome to")
+                        Text("مرحبًا بك في")
                             .font(.title)
                             .fontWeight(.bold)
-                        Text("SimpleLogin")
+                        Text("سيمبل لوغ إن")
                             .font(.largeTitle)
                             .fontWeight(.bold)
                             .foregroundColor(.slPurple)
                             .padding(.bottom)
                     }
 
-                    Text("Here are some useful tips to help you make the most out of this application.")
+                    Text("إليك بعض النصائح للاستفادة من التطبيق بأفضل طريقة.")
                         .font(.callout)
                         .multilineTextAlignment(.center)
                         .foregroundColor(.secondary)
@@ -50,7 +50,7 @@ struct TipsView: View {
                 TipView(tip: .keyboardExtension)
 
                 if isFirstTime {
-                    PrimaryButton(title: "Got it 👍") {
+                    PrimaryButton(title: "حسنًا") {
                         presentationMode.wrappedValue.dismiss()
                     }
                 }
@@ -59,7 +59,7 @@ struct TipsView: View {
             .padding()
         }
         .navigationBarHidden(isFirstTime)
-        .navigationTitle("💡 Tips")
+        .navigationTitle("نصائح")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarItems(leading: isFirstTime ? closeButton : nil)
         .alertToastMessage($localAuthenticator.message)
@@ -70,7 +70,7 @@ struct TipsView: View {
         Button(action: {
             presentationMode.wrappedValue.dismiss()
         }, label: {
-            Text("Close")
+            Text("إغلاق")
         })
     }
 }

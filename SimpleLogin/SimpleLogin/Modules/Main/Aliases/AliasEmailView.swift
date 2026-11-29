@@ -65,7 +65,7 @@ struct AliasEmailView: View {
             Button(action: {
                 presentationMode.wrappedValue.dismiss()
             }, label: {
-                Text("Close")
+                Text("إغلاق")
             })
         }
 
@@ -88,13 +88,14 @@ private struct AliasEmailTextView: View {
         VStack {
             Spacer()
             Text(verbatim: email)
+                .environment(\.layoutDirection, .leftToRight)
                 .font(.system(size: (percentage + 1) * 24))
                 .fontWeight(.semibold)
             Spacer()
             HStack {
-                Text("A")
+                Text("أ")
                 Slider(value: $percentage)
-                Text("A")
+                Text("أ")
                     .font(.title)
             }
         }
