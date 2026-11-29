@@ -77,7 +77,7 @@ struct LogInView: View {
                                       mode: .logIn,
                                       onAction: viewModel.logIn)
 
-                    Text("or")
+                    Text("أو")
                         .font(.caption)
 
                     LogInWithProtonButtonView(onSuccess: { apiKey in
@@ -96,7 +96,7 @@ struct LogInView: View {
                     Button(action: {
                         showingResetPasswordAlert = true
                     }, label: {
-                        Text("Forgot password?")
+                        Text("نسيت كلمة المرور؟")
                     })
                 }
             } else {
@@ -160,10 +160,10 @@ struct LogInView: View {
             }
         }
         .alert(isPresented: showingResetEmailSentAlert) {
-            Alert(title: Text("We've sent you an email"),
+            Alert(title: Text("أرسلنا إليك رسالة بريد إلكتروني"),
                   // swiftlint:disable:next line_length
-                  message: Text("Please check the inbox of your email \(viewModel.resetEmail ?? "") and follow the instructions."),
-                  dismissButton: .default(Text("OK")))
+                  message: Text("تحقق من صندوق بريدك \(viewModel.resetEmail ?? "") واتبع التعليمات."),
+                  dismissButton: .default(Text("حسنًا")))
         }
         .textFieldAlert(isPresented: $showingResetPasswordAlert, config: resetPasswordConfig)
         .alertToastLoading(isPresenting: $showingLoadingAlert)
@@ -201,13 +201,13 @@ struct LogInView: View {
                     Button(action: {
                         showingApiKeyView = true
                     }, label: {
-                        Label("Log in using API key", systemImage: "key")
+                        Label("تسجيل الدخول بمفتاح واجهة البرمجة", systemImage: "key")
                     })
 
                     Button(action: {
                         showingApiUrlView = true
                     }, label: {
-                        Label("Edit API URL", systemImage: "link")
+                        Label("تعديل رابط واجهة البرمجة", systemImage: "link")
                     })
                 }
 
@@ -215,7 +215,7 @@ struct LogInView: View {
                     Button(action: {
                         showingAboutView = true
                     }, label: {
-                        Label("About SimpleLogin", systemImage: "info.circle")
+                        Label("حول التطبيق", systemImage: "info.circle")
                     })
                 }
             }, label: {
@@ -245,7 +245,7 @@ struct LogInView: View {
                     horizontalLine
                         .frame(width: lineWidth)
 
-                    Text("OR")
+                    Text("أو")
                         .font(.caption2)
                         .fontWeight(.medium)
 
@@ -259,7 +259,7 @@ struct LogInView: View {
             Button(action: {
                 showingSignUpView.toggle()
             }, label: {
-                Text("Create new account")
+                Text("إنشاء حساب جديد")
                     .font(.callout)
             })
         }
@@ -283,13 +283,13 @@ struct LogInView: View {
     }
 
     private var resetPasswordConfig: TextFieldAlertConfig {
-        TextFieldAlertConfig(title: "Reset forgotten password",
-                             message: "Enter your email address",
-                             placeholder: "Ex: john.doe@example.com",
+        TextFieldAlertConfig(title: "إعادة تعيين كلمة المرور المنسية",
+                             message: "أدخل بريدك الإلكتروني",
+                             placeholder: "مثال: john.doe@example.com",
                              keyboardType: .emailAddress,
                              autocapitalizationType: .none,
                              clearButtonMode: .whileEditing,
-                             actionTitle: "Submit",
+                             actionTitle: "إرسال",
                              action: viewModel.resetPassword(email:))
     }
 }

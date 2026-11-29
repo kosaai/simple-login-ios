@@ -83,13 +83,13 @@ enum TabBarItem {
     var title: String {
         switch self {
         case .aliases:
-            return "Aliases"
+            return "العناوين البديلة"
         case .advanced:
-            return "Advanced"
+            return "متقدم"
         case .myAccount:
-            return "My account"
+            return "حسابي"
         case .settings:
-            return "Settings"
+            return "الإعدادات"
         }
     }
 
@@ -126,7 +126,7 @@ struct DummyMainView: View {
     var body: some View {
         VStack {
             ZStack {
-                Text("Hello world")
+                Text("مرحبًا")
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             MainTabBar(selectedItem: $selectedItem) {}

@@ -24,7 +24,7 @@ struct AdvancedView: View {
                             MailboxesView(session: session)
                         },
                         label: {
-                            Label("Mailboxes", systemImage: "tray.2.fill")
+                            Label("صناديق البريد", systemImage: "tray.2.fill")
                         })
                 }
 
@@ -35,28 +35,28 @@ struct AdvancedView: View {
                             CustomDomainsView(session: session)
                         },
                         label: {
-                            Label("Custom domains", systemImage: "globe")
+                            Label("النطاقات المخصصة", systemImage: "globe")
                         })
                 }
             }
-            .navigationTitle("Advanced")
+            .navigationTitle("متقدم")
 
             DetailPlaceholderView(systemIconName: "circle.grid.cross",
-                                  message: "Select a menu to see its details here")
+                                  message: "اختر قائمة لعرض تفاصيلها هنا")
         }
         .slNavigationView()
         .betterSafariView(urlString: $selectedUrlString)
     }
 
     private var mailboxesSectionFooter: some View {
-        Button("What are mailboxes?") {
+        Button("ما صناديق البريد؟") {
             selectedUrlString = "https://simplelogin.io/docs/mailbox/add-mailbox/"
         }
         .foregroundColor(.slPurple)
     }
 
     private var customDomainsSectionFooter: some View {
-        Button("What are custom domains?") {
+        Button("ما النطاقات المخصصة؟") {
             selectedUrlString = "https://simplelogin.io/docs/custom-domain/add-domain/"
         }
         .foregroundColor(.slPurple)

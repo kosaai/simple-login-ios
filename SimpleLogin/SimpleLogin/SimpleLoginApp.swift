@@ -52,6 +52,8 @@ struct SimpleLoginApp: App {
                     }
                 }
                 .accentColor(.slPurple)
+                .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "ar"))
                 .environment(\.managedObjectContext, persistentContainer.viewContext)
                 .environmentObject(preferences)
                 .environmentObject(Session(apiKey: apiKey, apiService: apiService))
@@ -70,6 +72,8 @@ struct SimpleLoginApp: App {
                     self.apiService = apiService
                 }
                 .accentColor(.slPurple)
+                .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "ar"))
                 .environmentObject(preferences)
             }
         }

@@ -13,8 +13,8 @@ extension EmailPasswordView {
 
         var title: String {
             switch self {
-            case .logIn: return "Log in"
-            case .signUp: return "Create account"
+            case .logIn: return "تسجيل الدخول"
+            case .signUp: return "إنشاء حساب"
             }
         }
     }
@@ -39,7 +39,7 @@ struct EmailPasswordView: View {
                         HStack {
                             Image(systemName: "person.crop.circle")
                                 .foregroundColor(.accentColor)
-                            TextField("Email", text: $email) { changed in
+                            TextField("البريد الإلكتروني", text: $email) { changed in
                                 withAnimation {
                                     showingClearEmailButton = changed
                                     invalidEmail = false
@@ -54,7 +54,7 @@ struct EmailPasswordView: View {
 
                         if invalidEmail {
                             HStack {
-                                Text("Invalid email address")
+                                Text("عنوان البريد الإلكتروني غير صالح")
                                     .font(.caption)
                                     .foregroundColor(.red)
                                 Spacer()
@@ -82,7 +82,7 @@ struct EmailPasswordView: View {
                             Image(systemName: "lock.circle")
                                 .foregroundColor(.accentColor)
                             if showingPassword {
-                                TextField("Password", text: $password) { changed in
+                                TextField("كلمة المرور", text: $password) { changed in
                                     withAnimation {
                                         showingClearPasswordButton = changed
                                         invalidPassword = false
@@ -93,7 +93,7 @@ struct EmailPasswordView: View {
                                 .disableAutocorrection(true)
                                 .padding(.trailing, 30)
                             } else {
-                                SecureField("Password", text: $password)
+                                SecureField("كلمة المرور", text: $password)
                                     .textContentType(.password)
                                     .autocapitalization(.none)
                                     .disableAutocorrection(true)
@@ -109,7 +109,7 @@ struct EmailPasswordView: View {
 
                         if invalidPassword {
                             HStack {
-                                Text("Password must have more than 8 characters")
+                                Text("يجب أن تتجاوز كلمة المرور ٨ أحرف")
                                     .font(.caption)
                                     .foregroundColor(.red)
                                 Spacer()
