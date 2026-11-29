@@ -13,11 +13,11 @@ struct RandomAliasesView: View {
     var body: some View {
         VStack(spacing: 20) {
             Group {
-                Button("Random by word") {
+                Button("عشوائي باستخدام كلمة") {
                     viewModel.random(mode: .word)
                 }
 
-                Button("Random by UUID") {
+                Button("عشوائي باستخدام معرّف فريد") {
                     viewModel.random(mode: .uuid)
                 }
             }

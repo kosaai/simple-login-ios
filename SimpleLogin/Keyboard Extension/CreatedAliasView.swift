@@ -23,7 +23,7 @@ struct CreatedAliasView: View {
             Button(action: {
                 viewModel.handleCreatedAlias()
             }, label: {
-                Label("Back", systemImage: "arrowshape.turn.up.backward.fill")
+                Label("رجوع", systemImage: "arrowshape.turn.up.backward.fill")
             })
                 .foregroundColor(.slPurple)
         }

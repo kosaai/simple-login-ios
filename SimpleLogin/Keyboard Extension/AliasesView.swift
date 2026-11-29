@@ -19,7 +19,7 @@ struct AliasesView: View {
                 Button(action: {
                     viewModel.refresh()
                 }, label: {
-                    Text("Retry")
+                    Text("إعادة المحاولة")
                 })
             }
         } else {

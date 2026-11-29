@@ -53,12 +53,16 @@ final class ShareViewController: UIViewController {
                     self.dismiss()
                 },
                 onOpenMyAccount: nil)
-            let hostingController = UIHostingController(rootView: createAliasView)
+            let hostingController = UIHostingController(rootView: createAliasView
+                .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "ar")))
             subView = hostingController.view
             addChild(hostingController)
             hostingController.didMove(toParent: self)
         } else {
-            let hostingController = UIHostingController(rootView: NoSessionView())
+            let hostingController = UIHostingController(rootView: NoSessionView()
+                .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "ar")))
             subView = hostingController.view
             addChild(hostingController)
             hostingController.didMove(toParent: self)
@@ -109,16 +113,16 @@ final class ShareViewController: UIViewController {
     }
 
     private func handleAliasCreation(alias: Alias) {
-        let alert = UIAlertController(title: "Alias created",
-                                      message: "\(alias.email) is created and can be used.",
+        let alert = UIAlertController(title: "تم إنشاء العنوان البديل",
+                                      message: "تم إنشاء \(alias.email) ويمكن استخدامه الآن.",
                                       preferredStyle: .alert)
-        let copyAndCloseAction = UIAlertAction(title: "Copy & close", style: .default) { [unowned self] _ in
+        let copyAndCloseAction = UIAlertAction(title: "نسخ وإغلاق", style: .default) { [unowned self] _ in
             UIPasteboard.general.string = alias.email
             self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
         }
         alert.addAction(copyAndCloseAction)
 
-        let closeAction = UIAlertAction(title: "Close", style: .cancel) { [unowned self] _ in
+        let closeAction = UIAlertAction(title: "إغلاق", style: .cancel) { [unowned self] _ in
             self.extensionContext?.completeRequest(returningItems: nil, completionHandler: nil)
         }
         alert.addAction(closeAction)

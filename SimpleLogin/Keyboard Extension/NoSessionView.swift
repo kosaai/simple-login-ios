@@ -17,7 +17,7 @@ struct NoSessionView: View {
                 .opacity(0.1)
                 .padding()
             // swiftlint:disable:next line_length
-            Text("Please open SimpleLogin application and log in. Then go to Settings ➝ General ➝ Keyboard ➝ Keyboards and give SimpleLogin keyboard full access.")
+            Text("افتح التطبيق وسجّل الدخول. ثم انتقل إلى الإعدادات ← عام ← لوحة المفاتيح ← لوحات المفاتيح وامنح لوحة مفاتيح التطبيق الوصول الكامل.")
                 .multilineTextAlignment(.center)
                 .font(.subheadline)
                 .foregroundColor(Color(.darkGray))

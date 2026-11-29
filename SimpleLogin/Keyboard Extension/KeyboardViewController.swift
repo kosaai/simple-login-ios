@@ -38,12 +38,16 @@ final class KeyboardViewController: UIInputViewController {
             let contentView = KeyboardContentView(session: session) { [unowned self] alias in
                 textDocumentProxy.insertText(alias.email)
             }
-            let hostingController = UIHostingController(rootView: contentView)
+            let hostingController = UIHostingController(rootView: contentView
+                .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "ar")))
             subView = hostingController.view
             addChild(hostingController)
             hostingController.didMove(toParent: self)
         } else {
-            let hostingController = UIHostingController(rootView: NoSessionView())
+            let hostingController = UIHostingController(rootView: NoSessionView()
+                .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "ar")))
             subView = hostingController.view
             addChild(hostingController)
             hostingController.didMove(toParent: self)

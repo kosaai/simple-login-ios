@@ -29,7 +29,7 @@ struct KeyboardContentView: View {
                     Button(action: {
                         viewModel.refresh()
                     }, label: {
-                        Label("Retry", systemImage: "gobackward")
+                        Label("إعادة المحاولة", systemImage: "gobackward")
                     })
                         .foregroundColor(.slPurple)
                 }
