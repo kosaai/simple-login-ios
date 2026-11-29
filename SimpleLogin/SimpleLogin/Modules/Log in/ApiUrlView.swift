@@ -28,6 +28,7 @@ struct ApiUrlView: View {
                         footer: warningText) {
                     if isEditing {
                         TextField("", text: $currentApiUrl)
+                            .environment(\.layoutDirection, .leftToRight)
                             .keyboardType(.URL)
                             .autocapitalization(.none)
                             .disableAutocorrection(true)

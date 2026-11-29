@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+	</array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleExecutable</key>
@@ -36,9 +40,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Restrict unwelcome access to your SimpleLogin account on this device</string>
+	<string>حماية حسابك من الوصول غير المصرح به على هذا الجهاز</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>SimpleLogin needs photo library access to update your profile photo</string>
+	<string>يحتاج التطبيق إلى الوصول لمكتبة الصور لتحديث صورتك الشخصية</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

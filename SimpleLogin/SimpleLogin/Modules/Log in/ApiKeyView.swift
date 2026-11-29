@@ -27,6 +27,7 @@ struct ApiKeyView: View {
                 Section(header: Text(""),
                         footer: footerText) {
                     TextField("أدخل مفتاح واجهة البرمجة", text: $value)
+                        .environment(\.layoutDirection, .leftToRight)
                         .disableAutocorrection(true)
                         .autocapitalization(.none)
                 }
