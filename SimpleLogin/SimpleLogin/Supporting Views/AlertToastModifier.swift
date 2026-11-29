@@ -44,7 +44,7 @@ struct AlertToastCopyMessage: ViewModifier {
             .toast(isPresenting: isPresenting, duration: 3.5) {
                 AlertToast(displayMode: .alert,
                            type: .systemImage("doc.on.doc", .secondary),
-                           title: "Copied",
+                           title: "تم النسخ",
                            subTitle: message ?? "")
             }
     }
@@ -96,7 +96,7 @@ extension View {
         return toast(isPresenting: binding, duration: 3.5) {
             AlertToast(displayMode: .alert,
                        type: .systemImage("doc.on.doc", .secondary),
-                       title: "Copied",
+                       title: "تم النسخ",
                        subTitle: message.wrappedValue)
         }
     }

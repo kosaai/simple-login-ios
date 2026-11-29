@@ -9,10 +9,10 @@ import UIKit
 
 extension UIViewController {
     func alert(error: Error, completion: (() -> Void)? = nil) {
-        let alert = UIAlertController(title: "Error occured",
+        let alert = UIAlertController(title: "حدث خطأ",
                                       message: error.localizedDescription,
                                       preferredStyle: .alert)
-        let okAction = UIAlertAction(title: "OK", style: .default) { _ in
+        let okAction = UIAlertAction(title: "حسنًا", style: .default) { _ in
             completion?()
         }
         alert.addAction(okAction)

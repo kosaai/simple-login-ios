@@ -141,10 +141,10 @@ struct MainView: View {
     }
 
     private var biometricAuthFailureAlert: Alert {
-        Alert(title: Text("Authentication failed"),
-              message: Text("This account is protected, you must authenticate to continue."),
-              primaryButton: .default(Text("Try again"), action: viewModel.biometricallyAuthenticate),
-              secondaryButton: .destructive(Text("Log out"), action: onLogOut))
+        Alert(title: Text("فشلت المصادقة"),
+              message: Text("هذا الحساب محمي. يجب المصادقة للمتابعة."),
+              primaryButton: .default(Text("حاول مجددًا"), action: viewModel.biometricallyAuthenticate),
+              secondaryButton: .destructive(Text("تسجيل الخروج"), action: onLogOut))
     }
 
     private func beginUpgradeFlow() {
@@ -169,9 +169,9 @@ final class MainViewModel: ObservableObject {
 
     func biometricallyAuthenticate() {
         let context = LAContext()
-        context.localizedFallbackTitle = "Or use your passcode"
+        context.localizedFallbackTitle = "أو استخدم رمز الدخول"
         context.evaluatePolicy(.deviceOwnerAuthentication,
-                               localizedReason: "Please authenticate") { [weak self] success, _ in
+                               localizedReason: "يرجى المصادقة") { [weak self] success, _ in
             guard let self = self else { return }
             DispatchQueue.main.async {
                 if success {

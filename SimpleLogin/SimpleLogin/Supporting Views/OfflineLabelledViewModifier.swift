@@ -16,7 +16,7 @@ struct OfflineLabelledViewModifier: ViewModifier {
             content
                 .padding(.top, reachable ? 0 : noConnectionViewSize.height)
             if !reachable {
-                Text("You're offline")
+                Text("أنت غير متصل بالإنترنت")
                     .font(.caption2)
                     .fontWeight(.medium)
                     .foregroundColor(.white)

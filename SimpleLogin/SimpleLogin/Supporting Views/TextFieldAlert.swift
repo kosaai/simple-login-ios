@@ -51,7 +51,7 @@ struct TextFieldAlertModifier: ViewModifier {
             $0.clearButtonMode = config.clearButtonMode
             $0.autocapitalizationType = config.autocapitalizationType
         }
-        controller.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in
+        controller.addAction(UIAlertAction(title: "إلغاء", style: .cancel) { _ in
             dismiss()
         })
         controller.addAction(UIAlertAction(title: config.actionTitle, style: .default) { _ in

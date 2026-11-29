@@ -235,7 +235,7 @@ final class AccountViewModel: ObservableObject {
             do {
                 let unlinkProtonEndpoint = UnlinkProtonAccountEndpoint(apiKey: session.apiKey.value)
                 _ = try await session.execute(unlinkProtonEndpoint)
-                self.message = "Your Proton account has been unlinked"
+                self.message = "تم إلغاء ربط حساب بروتون"
                 self.isLoading = false
                 await refresh(force: true)
             } catch {
@@ -249,7 +249,7 @@ final class AccountViewModel: ObservableObject {
         switch result {
         case .success(let url):
             if url.absoluteString.contains("link") {
-                message = "Your Proton account has been successfully linked"
+                message = "تم ربط حساب بروتون بنجاح"
                 Task {
                     await refresh(force: true)
                 }
@@ -283,8 +283,8 @@ extension UserInfo {
 extension RandomMode: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .uuid: return "UUID"
-        case .word: return "Random words"
+        case .uuid: return "معرّف فريد"
+        case .word: return "كلمات عشوائية"
         }
     }
 
@@ -299,8 +299,8 @@ extension RandomMode: CustomStringConvertible {
 extension RandomAliasSuffix: CustomStringConvertible {
     public var description: String {
         switch self {
-        case .word: return "Random word"
-        case .randomString: return "Random 5 characters"
+        case .word: return "كلمة عشوائية"
+        case .randomString: return "٥ أحرف عشوائية"
         }
     }
 
