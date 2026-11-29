@@ -121,49 +121,49 @@ extension SKError.Code {
     var localizedDescription: String {
         switch self {
         case .clientInvalid:
-            return "You are not allowed to perform the attempted action"
+            return "لا يُسمح لك بتنفيذ هذا الإجراء"
         case .paymentCancelled:
-            return "Payment request canceled"
+            return "أُلغي طلب الدفع"
         case .paymentInvalid:
-            return "One of the payment parameters was not recognized by the App Store"
+            return "لم يتعرف متجر التطبيقات على أحد معلمات الدفع"
         case .paymentNotAllowed:
-            return "You are not allowed to authorize payments"
+            return "لا يُسمح لك بتفويض المدفوعات"
         case .storeProductNotAvailable:
-            return "The requested product is not available in the store"
+            return "المنتج المطلوب غير متاح في المتجر"
         case .cloudServicePermissionDenied:
-            return "You have not allowed access to Cloud service information"
+            return "لم تسمح بالوصول إلى معلومات الخدمة السحابية"
         case .cloudServiceNetworkConnectionFailed:
-            return "The device could not connect to the network"
+            return "تعذر اتصال الجهاز بالشبكة"
         case .cloudServiceRevoked:
-            return "You have revoked permission to use this cloud service"
+            return "ألغيت الإذن باستخدام الخدمة السحابية"
         case .privacyAcknowledgementRequired:
-            return "You have not yet acknowledged Apple’s privacy policy for Apple Music"
+            return "لم توافق بعد على سياسة خصوصية آبل للموسيقى"
         case .unauthorizedRequestData:
-            return "The app is attempting to use a property for which it does not have the required entitlement"
+            return "يحاول التطبيق استخدام خاصية لا يملك الصلاحية المطلوبة لها"
         case .invalidOfferIdentifier:
-            return "The offer identifier cannot be found or is not active"
+            return "معرّف العرض غير موجود أو غير نشط"
         case .invalidOfferPrice:
-            return "The price in App Store Connect is no longer valid"
+            return "سعر المنتج في المتجر لم يعد صالحًا"
         case .invalidSignature:
-            return "The signature in a payment discount is not valid"
+            return "توقيع خصم الدفع غير صالح"
         case .missingOfferParams:
-            return "Parameters are missing in a payment discount"
+            return "بعض معلمات خصم الدفع مفقودة"
         case .ineligibleForOffer:
-            return "You are not ineligible for the subscription offer"
+            return "تعذر التحقق من أهلية عرض الاشتراك"
         case .overlayCancelled:
-            return "Overlay cancelled"
+            return "أُلغي العرض"
         case .overlayInvalidConfiguration:
-            return "The overlay’s configuration is invalid"
+            return "إعداد العرض غير صالح"
         case .overlayPresentedInBackgroundScene:
-            return "Overlay presented in background scene"
+            return "تم تقديم العرض في نافذة بالخلفية"
         case .overlayTimeout:
-            return "Overlay timeout"
+            return "انتهت مهلة العرض"
         case .unsupportedPlatform:
-            return "The current platform does not support overlays"
+            return "المنصة الحالية لا تدعم هذا العرض"
         case .unknown:
-            return "Unknown SKError (\(self.rawValue))"
+            return "خطأ غير معروف في المتجر (\(self.rawValue))"
         @unknown default:
-            return "Unknown default SKError (\(self.rawValue))"
+            return "خطأ غير معروف في المتجر (\(self.rawValue))"
         }
     }
 }

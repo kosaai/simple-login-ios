@@ -10,7 +10,7 @@ import SwiftUI
 struct NoSessionView: View {
     var body: some View {
         ZStack {
-            Image("LogoWithName")
+            Image("LogoWithoutName")
                 .resizable()
                 .scaledToFit()
                 .frame(width: UIScreen.main.bounds.width / 2)

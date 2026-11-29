@@ -61,7 +61,7 @@ struct SimpleLoginApp: App {
                 .sensitiveContent {
                     ZStack {
                         Color(.systemBackground)
-                        Image("LogoWithName")
+                        LogoView()
                     }
                     .ignoresSafeArea()
                 }

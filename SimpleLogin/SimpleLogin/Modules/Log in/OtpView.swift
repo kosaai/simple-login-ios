@@ -58,6 +58,7 @@ struct OtpView: View {
                     .font(.largeTitle)
                     .frame(minWidth: 24)
                 }
+                .environment(\.layoutDirection, .leftToRight)
                 .padding(.top)
 
                 Group {
@@ -94,6 +95,7 @@ struct OtpView: View {
                         Text("3")
                     })
                 }
+                .environment(\.layoutDirection, .leftToRight)
 
                 HStack {
                     OtpButton(action: {
@@ -114,6 +116,7 @@ struct OtpView: View {
                         Text("6")
                     })
                 }
+                .environment(\.layoutDirection, .leftToRight)
 
                 HStack {
                     OtpButton(action: {
@@ -134,6 +137,7 @@ struct OtpView: View {
                         Text("9")
                     })
                 }
+                .environment(\.layoutDirection, .leftToRight)
 
                 HStack {
                     OtpButton(action: {}, label: { EmptyView() })
@@ -151,6 +155,7 @@ struct OtpView: View {
                         Image(systemName: "delete.left.fill")
                     })
                 }
+                .environment(\.layoutDirection, .leftToRight)
 
                 Button(action: {
                     viewModel.paste(string: UIPasteboard.general.string)

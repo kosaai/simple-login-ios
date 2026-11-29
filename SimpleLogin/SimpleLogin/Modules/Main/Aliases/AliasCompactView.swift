@@ -23,7 +23,8 @@ struct AliasCompactView: View {
     var body: some View {
         VStack(spacing: 8) {
             Label {
-                Text(alias.email)
+                Text(verbatim: alias.email)
+                    .environment(\.layoutDirection, .leftToRight)
                     .foregroundColor(alias.enabled ? .primary : .secondary)
             } icon: {
                 if alias.pinned {
@@ -39,7 +40,8 @@ struct AliasCompactView: View {
                 if let activity = alias.latestActivity {
                     Label(title: {
                         HStack {
-                            Text(activity.contact.email)
+                            Text(verbatim: activity.contact.email)
+                                .environment(\.layoutDirection, .leftToRight)
                             Text("(\(activity.relativeDateString))")
                         }
                         .foregroundColor(.secondary)

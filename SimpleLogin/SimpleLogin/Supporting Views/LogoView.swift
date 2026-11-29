@@ -9,9 +9,14 @@ import SwiftUI
 
 struct LogoView: View {
     var body: some View {
-        Image("LogoWithName")
-            .resizable()
-            .scaledToFit()
-            .frame(width: UIScreen.main.minLength / (UIDevice.current.userInterfaceIdiom == .pad ? 5 : 3))
+        VStack(spacing: 4) {
+            Image("LogoWithoutName")
+                .resizable()
+                .scaledToFit()
+                .frame(width: UIScreen.main.minLength / (UIDevice.current.userInterfaceIdiom == .pad ? 5 : 3))
+            Text("سيمبل لوغ إن")
+                .font(.headline)
+                .foregroundColor(.slPurple)
+        }
     }
 }
