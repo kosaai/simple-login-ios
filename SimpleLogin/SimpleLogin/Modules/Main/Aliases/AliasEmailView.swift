@@ -88,9 +88,9 @@ private struct AliasEmailTextView: View {
         VStack {
             Spacer()
             Text(verbatim: email)
-                .environment(\.layoutDirection, .leftToRight)
                 .font(.system(size: (percentage + 1) * 24))
                 .fontWeight(.semibold)
+                .environment(\.layoutDirection, .leftToRight)
             Spacer()
             HStack {
                 Text("أ")
