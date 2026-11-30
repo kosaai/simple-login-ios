@@ -34,6 +34,7 @@ struct CustomDomainsView: View {
                 Text("لإضافة نطاقات جديدة، استخدم تطبيق الويب.")
             })
         }
+        .afoqSurface()
         .listStyle(.insetGrouped)
         .navigationTitle("النطاقات المخصصة")
         .emptyPlaceholder(isEmpty: viewModel.noDomains) {

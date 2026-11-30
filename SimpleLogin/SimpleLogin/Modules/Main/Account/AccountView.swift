@@ -43,14 +43,20 @@ struct AccountView: View {
             if viewModel.isInitialized {
                 Form {
                     UserInfoSection()
+                        .afoqFormRow()
                     ConnectToProtonSection(protonAddress: connectedProtonAddress) {
                         viewModel.connectWithProtonAction(apiUrl: preferences.apiUrl)
                     }
                     NewslettersSection()
+                        .afoqFormRow()
                     AliasesSection()
+                        .afoqFormRow()
                     SenderFormatSection()
+                        .afoqFormRow()
                     DeleteAccountSection(onDeleteAccount: onLogOut)
+                        .afoqFormRow()
                     LogOutSection(onLogOut: onLogOut)
+                        .afoqFormRow()
                 }
                 .refreshable { await viewModel.refresh(force: true) }
                 .ignoresSafeArea(.keyboard)
@@ -491,6 +497,7 @@ private struct EditDisplayNameView: View {
                     }
                 }
             }
+            .afoqSurface()
             .navigationTitle(viewModel.userInfo.email)
             .navigationBarItems(leading: cancelButton, trailing: doneButton)
         }

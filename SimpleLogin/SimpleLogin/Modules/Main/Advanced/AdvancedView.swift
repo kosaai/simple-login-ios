@@ -27,6 +27,7 @@ struct AdvancedView: View {
                             Label("صناديق البريد", systemImage: "tray.2.fill")
                         })
                 }
+                .afoqFormRow()
 
                 Section(footer: customDomainsSectionFooter) {
                     NavigationLink(
@@ -38,6 +39,7 @@ struct AdvancedView: View {
                             Label("النطاقات المخصصة", systemImage: "globe")
                         })
                 }
+                .afoqFormRow()
             }
             .afoqSurface()
             .navigationTitle("متقدم")

@@ -43,6 +43,7 @@ struct ApiKeyView: View {
                         .disabled(value.isEmpty)
                 }
             }
+            .afoqSurface()
             .navigationBarTitle("تسجيل الدخول بمفتاح واجهة البرمجة", displayMode: .inline)
             .navigationBarItems(leading: Button(action: {
                 presentationMode.wrappedValue.dismiss()

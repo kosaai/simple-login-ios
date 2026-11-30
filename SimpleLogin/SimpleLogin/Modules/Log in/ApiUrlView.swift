@@ -49,6 +49,7 @@ struct ApiUrlView: View {
                     })
                 }
             }
+            .afoqSurface()
             .navigationBarTitle("رابط واجهة البرمجة", displayMode: .inline)
             .navigationBarItems(leading: closeOrCancelButton,
                                 trailing: editOrDoneButton)

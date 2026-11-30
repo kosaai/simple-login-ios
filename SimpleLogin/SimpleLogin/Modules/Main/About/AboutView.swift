@@ -43,6 +43,7 @@ struct AboutView: View {
             } header: {
                 Text("المطور")
             }
+            .afoqFormRow()
 
             Section(header: Text("كيف يعمل؟")) {
                 Image("Schema")

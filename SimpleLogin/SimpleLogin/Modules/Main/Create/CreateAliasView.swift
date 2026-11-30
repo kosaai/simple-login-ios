@@ -100,8 +100,11 @@ private struct ContentView: View {
     var body: some View {
         Form {
             prefixAndSuffixSection
+                .afoqFormRow()
             notesSection
+                .afoqFormRow()
             mailboxesSection
+                .afoqFormRow()
         }
         .afoqSurface()
     }
@@ -279,6 +282,7 @@ private struct EditMailboxesView: View {
                 }
             }
         }
+        .afoqSurface()
         .navigationTitle("صناديق البريد")
         .navigationBarItems(trailing: reloadButton)
     }
@@ -327,5 +331,6 @@ struct EditSuffixView: View {
                 }
             }
         }
+        .afoqSurface()
     }
 }

@@ -42,6 +42,7 @@ struct DeletedAliasesView: View {
         .task { await viewModel.refresh(force: false) }
         .refreshable { await viewModel.refresh(force: true) }
         .animation(.default, value: viewModel.deletedAliases.count)
+        .afoqSurface()
         .navigationTitle(viewModel.domain.domainName)
         .navigationBarTitleDisplayMode(.large)
         .alertToastLoading(isPresenting: $viewModel.isLoading)

@@ -20,12 +20,18 @@ struct SettingsView: View {
                 if localAuthenticator.biometryType != .none {
                     BiometricAuthenticationSection()
                         .environmentObject(localAuthenticator)
+                        .afoqFormRow()
                 }
                 LocalSettingsSection()
+                    .afoqFormRow()
                 AliasDisplayModeSection()
+                    .afoqFormRow()
                 KeyboardExtensionSection()
+                    .afoqFormRow()
                 RateAndTipsSection()
+                    .afoqFormRow()
                 AboutSection(showingAboutView: $showingAboutView)
+                    .afoqFormRow()
             }
             .afoqSurface()
             .navigationTitle("الإعدادات")

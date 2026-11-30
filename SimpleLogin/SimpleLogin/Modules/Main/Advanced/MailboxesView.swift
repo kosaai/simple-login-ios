@@ -37,6 +37,7 @@ struct MailboxesView: View {
             .navigationBarTitle("صناديق البريد")
         }
         .animation(.default, value: viewModel.mailboxes.count)
+        .afoqSurface()
         .listStyle(InsetGroupedListStyle())
         .ignoresSafeArea(.keyboard)
         .toolbar {

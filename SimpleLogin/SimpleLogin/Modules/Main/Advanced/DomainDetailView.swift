@@ -27,6 +27,7 @@ struct DomainDetailView: View {
             RandomPrefixSection(viewModel: viewModel)
             DeletedAliasesSection(viewModel: viewModel)
         }
+        .afoqSurface()
         .listStyle(.insetGrouped)
         .ignoresSafeArea(.keyboard)
         .navigationTitle(viewModel.domain.domainName)

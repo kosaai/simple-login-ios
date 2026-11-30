@@ -66,6 +66,7 @@ struct AliasContactsView: View {
                 }
             }
         }
+        .afoqSurface()
         .listStyle(.insetGrouped)
         .refreshable { await viewModel.refresh() }
         .animation(.default, value: viewModel.contacts.count)

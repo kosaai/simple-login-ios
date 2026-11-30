@@ -31,6 +31,7 @@ struct UsableDomainsView: View {
                 }
             }
         }
+        .afoqSurface()
         .navigationBarTitleDisplayMode(.inline)
     }
 }

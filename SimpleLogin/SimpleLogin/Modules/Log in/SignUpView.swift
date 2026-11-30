@@ -83,6 +83,7 @@ struct SignUpView: View {
                 .padding(.vertical)
             }
         }
+        .background(AfoqBackdrop().ignoresSafeArea())
         .contentShape(Rectangle())
         .safariView(isPresented: $showingTermsAndConditions) {
             // swiftlint:disable:next force_unwrapping

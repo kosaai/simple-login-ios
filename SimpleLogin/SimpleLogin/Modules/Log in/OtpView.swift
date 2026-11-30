@@ -166,6 +166,7 @@ struct OtpView: View {
 
                 Spacer()
             }
+            .background(AfoqBackdrop().ignoresSafeArea())
             .navigationBarTitle(viewModel.mode.title, displayMode: .inline)
             .navigationBarItems(leading: closeButton)
         }
