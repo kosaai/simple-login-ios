@@ -150,7 +150,7 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
         searchRevision += 1
         isLoading = false
         aliases.removeAll { $0.id == alias.id }
-        if let term = lastSearchTerm {
+        if reachabilityObserver.reachable, let term = lastSearchTerm {
             initialSearch(term: term)
         }
     }

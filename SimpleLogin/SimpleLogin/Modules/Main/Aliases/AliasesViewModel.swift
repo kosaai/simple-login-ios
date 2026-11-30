@@ -33,6 +33,7 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
     private var currentPage = 0
     private var canLoadMorePages = true
     private var listRevision = 0
+    private var isRefreshing = false
 
     private var filterOption: AliasFilterOption? {
         switch selectedStatus {
@@ -100,7 +101,7 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
         }
 
         // Online
-        guard !isLoading, canLoadMorePages else { return }
+        guard !isLoading, !isRefreshing, canLoadMorePages else { return }
         isLoading = true
         let revision = listRevision
         let page = currentPage
@@ -128,6 +129,8 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
     func refresh() async {
         listRevision += 1
         let revision = listRevision
+        isRefreshing = true
+        defer { if revision == listRevision { isRefreshing = false } }
         do {
             let fetchedAliases = try await getAliases(page: 0)
             guard revision == listRevision else { return }
@@ -176,7 +179,11 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
             self.error = error
         }
         // Reconcile pagination and statistics without delaying removal from the UI.
-        Task { await refresh() }
+        if reachabilityObserver.reachable {
+            Task { await refresh() }
+        } else {
+            isRefreshing = false
+        }
     }
 
     func toggle(alias: Alias) {
