@@ -39,15 +39,9 @@ struct AccountView: View {
             }
         })
         NavigationView {
-            let connectedProtonAddress = viewModel.userInfo.connectedProtonAddress
             if viewModel.isInitialized {
                 Form {
                     UserInfoSection()
-                        .afoqFormRow()
-                    ConnectToProtonSection(protonAddress: connectedProtonAddress) {
-                        viewModel.connectWithProtonAction(apiUrl: preferences.apiUrl)
-                    }
-                    NewslettersSection()
                         .afoqFormRow()
                     AliasesSection()
                         .afoqFormRow()
