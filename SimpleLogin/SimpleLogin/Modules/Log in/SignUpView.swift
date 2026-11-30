@@ -83,6 +83,7 @@ struct SignUpView: View {
                 .padding(.vertical)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AfoqBackdrop().ignoresSafeArea())
         .contentShape(Rectangle())
         .safariView(isPresented: $showingTermsAndConditions) {

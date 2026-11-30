@@ -120,6 +120,7 @@ struct LogInView: View {
                     }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AfoqBackdrop().ignoresSafeArea())
         .contentShape(Rectangle())
         .animation(.default, value: viewModel.isShowingKeyboard)
