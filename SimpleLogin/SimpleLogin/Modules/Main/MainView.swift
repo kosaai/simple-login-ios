@@ -53,27 +53,30 @@ struct MainView: View {
                         managedObjectContext: managedObjectContext,
                         createdAlias: $createdAlias, 
                         onUpgrade: beginUpgradeFlow)
+            .afoqHideSystemTabBar()
             .tag(TabBarItem.aliases)
 
             AdvancedView()
+                .afoqHideSystemTabBar()
                 .tag(TabBarItem.advanced)
 
             AccountView(session: session,
                         upgradeNeeded: $upgradeNeeded,
                         onLogOut: onLogOut)
+            .afoqHideSystemTabBar()
             .tag(TabBarItem.myAccount)
 
             SettingsView()
+                .afoqHideSystemTabBar()
                 .tag(TabBarItem.settings)
         }
+        .afoqHideSystemTabBar()
         .ignoresSafeArea(.keyboard)
-        .safeAreaInset(edge: .bottom) {
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             MainTabBar(selectedItem: $selectedItem) {
                 Vibration.light.vibrate()
                 selectedSheet = .createAlias
             }
-            // Non-transparent but very pale color to prevent underlying tabs from being tapped
-            .background(Color.white.opacity(0.01))
         }
         .emptyPlaceholder(isEmpty: !viewModel.canShowDetails, useZStack: true) {
             ZStack {

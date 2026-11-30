@@ -107,15 +107,28 @@ extension View {
     }
 
     @ViewBuilder
-    func afoqGlassBar() -> some View {
-#if compiler(>=6.2)
-        if #available(iOS 26.0, *) {
-            self.glassEffect(.regular, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
+    func afoqHideSystemTabBar() -> some View {
+        if #available(iOS 16.0, *) {
+            self.toolbar(.hidden, for: .tabBar)
         } else {
-            self.afoqPanel(radius: 28)
+            self
         }
+    }
+
+    @ViewBuilder
+    func afoqGlassBar(reduceTransparency: Bool) -> some View {
+        if reduceTransparency {
+            self.background(Color(.secondarySystemBackground), in: Capsule())
+        } else {
+#if compiler(>=6.2)
+            if #available(iOS 26.0, *) {
+                self.glassEffect(.clear.interactive(), in: Capsule())
+            } else {
+                self.background(.ultraThinMaterial, in: Capsule())
+            }
 #else
-        self.afoqPanel(radius: 28)
+            self.background(.ultraThinMaterial, in: Capsule())
 #endif
+        }
     }
 }
