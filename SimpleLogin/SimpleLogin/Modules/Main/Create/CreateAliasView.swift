@@ -103,6 +103,7 @@ private struct ContentView: View {
             notesSection
             mailboxesSection
         }
+        .afoqSurface()
     }
 
     private var prefixAndSuffixSection: some View {

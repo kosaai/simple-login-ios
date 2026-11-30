@@ -120,6 +120,7 @@ struct LogInView: View {
                     }
             }
         }
+        .background(Color(.afoqBackground).ignoresSafeArea())
         .contentShape(Rectangle())
         .animation(.default, value: viewModel.isShowingKeyboard)
         .onTapGesture {

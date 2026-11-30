@@ -1,4 +1,4 @@
-name: Build Arabic IPA
+name: Build Afoq Mail IPA
 
 on:
   workflow_dispatch:
@@ -22,6 +22,9 @@ jobs:
             sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
           fi
           xcodebuild -version
+
+      - name: Prepare Afoq Mail app icons
+        run: bash scripts/prepare-afoq-icons.sh
 
       - name: Build unsigned iOS application
         run: |
@@ -50,14 +53,14 @@ jobs:
           test -d "$APP/PlugIns/ShareExtension.appex"
           mkdir -p "$RUNNER_TEMP/ipa/Payload" dist
           ditto "$APP" "$RUNNER_TEMP/ipa/Payload/SimpleLogin.app"
-          (cd "$RUNNER_TEMP/ipa" && /usr/bin/zip -q -r -y "$GITHUB_WORKSPACE/dist/SimpleLogin-Arabic.ipa" Payload)
-          unzip -tq dist/SimpleLogin-Arabic.ipa
+          (cd "$RUNNER_TEMP/ipa" && /usr/bin/zip -q -r -y "$GITHUB_WORKSPACE/dist/Afoq-Mail.ipa" Payload)
+          unzip -tq dist/Afoq-Mail.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: SimpleLogin-Arabic-IPA
-          path: dist/SimpleLogin-Arabic.ipa
+          name: Afoq-Mail-IPA
+          path: dist/Afoq-Mail.ipa
           if-no-files-found: error
 
       - name: Upload build log

@@ -146,6 +146,7 @@ struct AliasesView: View {
                         }
                     }
                     .listStyle(.plain)
+                    .afoqSurface()
                     .refreshable { await viewModel.refresh() }
                     .animation(.default, value: viewModel.stats != nil)
                     .onReceive(Just(createdAlias)) { createdAlias in

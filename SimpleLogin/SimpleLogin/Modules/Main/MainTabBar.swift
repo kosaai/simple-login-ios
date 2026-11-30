@@ -27,6 +27,7 @@ struct MainTabBar: View {
                 Spacer()
             }
         }
+        .background(Color(.afoqBackground))
     }
 
     @ViewBuilder
@@ -49,7 +50,7 @@ struct MainTabBar: View {
 
     @ViewBuilder
     private var createButton: some View {
-        let foregroundColor: Color = colorScheme == .dark ? .white : .gray
+        let foregroundColor: Color = .slPurple
         Image(systemName: "plus")
             .font(.largeTitle.weight(.thin))
             .foregroundColor(foregroundColor)

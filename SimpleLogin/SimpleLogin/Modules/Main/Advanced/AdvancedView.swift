@@ -39,6 +39,7 @@ struct AdvancedView: View {
                         })
                 }
             }
+            .afoqSurface()
             .navigationTitle("متقدم")
 
             DetailPlaceholderView(systemIconName: "circle.grid.cross",

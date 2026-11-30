@@ -17,6 +17,33 @@ struct AboutView: View {
 
     var body: some View {
         Form {
+            Section {
+                HStack(spacing: 12) {
+                    Image("LogoWithoutName")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 56, height: 56)
+                        .clipShape(RoundedRectangle(cornerRadius: 13))
+                    Text("Afoq Mail")
+                        .font(.headline)
+                }
+                URLButton(urlString: "https://t.me/aboluai1") {
+                    Label {
+                        Text("@aboluai1")
+                            .environment(\.layoutDirection, .leftToRight)
+                    } icon: {
+                        Image("Telegram")
+                            .renderingMode(.template)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20)
+                            .foregroundColor(.slPurple)
+                    }
+                }
+            } header: {
+                Text("المطور")
+            }
+
             Section(header: Text("كيف يعمل؟")) {
                 Image("Schema")
                     .resizable()
@@ -98,13 +125,14 @@ struct AboutView: View {
                         .fontWeight(.medium)
                     Spacer()
                     // swiftlint:disable:next line_length
-                    Text("التطبيق من إنتاج شركة سيمبل لوغ إن المسجلة في فرنسا برقم التسجيل 884302134.")
+                    Text("Afoq Mail نسخة عربية معدّلة من تطبيق SimpleLogin مفتوح المصدر. التطبيق الأصلي من إنتاج شركة SimpleLogin المسجلة في فرنسا برقم 884302134.")
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             })
         }
-        .navigationTitle("حول التطبيق")
+        .afoqSurface()
+        .navigationTitle("حول Afoq Mail")
         .betterSafariView(urlString: $selectedUrlString)
     }
 

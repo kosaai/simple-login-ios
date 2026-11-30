@@ -23,7 +23,7 @@ struct PrimaryButton: View {
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical)
-                .background(Color.slPurple)
+                .background(Color(.afoqButtonFill))
                 .clipShape(RoundedRectangle(cornerRadius: 8))
         })
     }

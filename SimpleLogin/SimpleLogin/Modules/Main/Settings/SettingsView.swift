@@ -27,6 +27,7 @@ struct SettingsView: View {
                 RateAndTipsSection()
                 AboutSection(showingAboutView: $showingAboutView)
             }
+            .afoqSurface()
             .navigationTitle("الإعدادات")
             .onAppear {
                 if UIDevice.current.userInterfaceIdiom != .phone, !showingAboutView {
@@ -240,7 +241,7 @@ private struct RateAndTipsSection: View {
         Section {
             Button(action: openAppStore) {
                 Label(title: {
-                    Text("تقييم التطبيق في متجر التطبيقات")
+                    Text("تقييم تطبيق SimpleLogin الأصلي")
                         .foregroundColor(Color(.label))
                 }, icon: {
                     Text("🌟")

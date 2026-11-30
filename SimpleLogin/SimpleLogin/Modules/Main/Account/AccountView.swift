@@ -55,6 +55,7 @@ struct AccountView: View {
                 .refreshable { await viewModel.refresh(force: true) }
                 .ignoresSafeArea(.keyboard)
                 .environmentObject(viewModel)
+                .afoqSurface()
                 .navigationTitle("حسابي")
                 .navigationBarItems(trailing: trailingButton)
                 .onAppear {

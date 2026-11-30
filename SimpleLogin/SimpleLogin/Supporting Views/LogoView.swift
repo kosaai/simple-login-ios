@@ -14,9 +14,9 @@ struct LogoView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: UIScreen.main.minLength / (UIDevice.current.userInterfaceIdiom == .pad ? 5 : 3))
-            Text("سيمبل لوغ إن")
+            Text("Afoq Mail")
                 .font(.headline)
-                .foregroundColor(.slPurple)
+                .foregroundColor(.primary)
         }
     }
 }
