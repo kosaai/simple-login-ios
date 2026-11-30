@@ -129,10 +129,7 @@ struct EmailPasswordView: View {
                 }
             }
             .padding(16)
-            .overlay(
-                RoundedRectangle(cornerRadius: 8.0)
-                    .stroke(Color.gray.opacity(0.2), lineWidth: 1)
-            )
+            .afoqPanel(radius: 22)
 
             PrimaryButton(title: mode.title) {
                 switch mode {

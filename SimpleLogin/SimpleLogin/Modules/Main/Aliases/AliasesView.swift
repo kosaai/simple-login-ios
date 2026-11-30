@@ -110,6 +110,8 @@ struct AliasesView: View {
                     List {
                         if let stats = viewModel.stats {
                             StatsView(stats: stats)
+                                .listRowBackground(Color.clear)
+                                .listRowSeparator(.hidden)
                         }
 
                         if !viewModel.aliases.isEmpty {
@@ -263,7 +265,9 @@ struct AliasesView: View {
             })
             .id(alias.id)
             .background(hightlight ? Color.slPurple.opacity(0.1) : Color.clear)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+            .listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
             .onAppear {
                 viewModel.getMoreAliasesIfNeed(currentAlias: alias)
             }

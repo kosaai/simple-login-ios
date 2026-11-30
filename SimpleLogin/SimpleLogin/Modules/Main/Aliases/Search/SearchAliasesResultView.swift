@@ -60,6 +60,8 @@ struct SearchAliasesResultView: View {
                             viewModel.delete(alias: alias)
                         })
                         .padding(.horizontal, 4)
+                        .listRowBackground(Color.clear)
+                        .listRowSeparator(.hidden)
                         .onTapGesture {
                             onSelect(alias)
                         }
@@ -76,6 +78,7 @@ struct SearchAliasesResultView: View {
             }
         }
         .listStyle(.plain)
+        .afoqSurface()
         .offlineLabelled(reachable: viewModel.reachabilityObserver.reachable)
         .simultaneousGesture(
             DragGesture().onChanged { _ in

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct MainTabBar: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Binding var selectedItem: TabBarItem
     let onSelectCreate: () -> Void
 
@@ -27,7 +26,12 @@ struct MainTabBar: View {
                 Spacer()
             }
         }
-        .background(Color(.afoqBackground))
+        .padding(.vertical, 7)
+        .padding(.horizontal, 8)
+        .frame(maxWidth: 680)
+        .afoqGlassBar()
+        .padding(.horizontal, 10)
+        .padding(.bottom, 4)
     }
 
     @ViewBuilder
@@ -39,10 +43,18 @@ struct MainTabBar: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
         }
-        .padding(.horizontal)
-        .contentShape(Rectangle())
+        .padding(.horizontal, 4)
         .frame(maxWidth: UIDevice.current.userInterfaceIdiom != .phone ? 130 : .infinity)
-        .foregroundColor(selectedItem == item ? .slPurple : (colorScheme == .dark ? .white : .gray))
+        .frame(minHeight: 48)
+        .foregroundColor(selectedItem == item ? .slPurple : .primary)
+        .background {
+            if selectedItem == item {
+                Capsule().fill(Color.slPurple.opacity(0.13))
+            }
+        }
+        .contentShape(Rectangle())
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAddTraits(selectedItem == item ? .isSelected : [])
         .onTapGesture {
             selectedItem = item
         }
@@ -54,9 +66,12 @@ struct MainTabBar: View {
         Image(systemName: "plus")
             .font(.largeTitle.weight(.thin))
             .foregroundColor(foregroundColor)
-            .padding(4)
-            .clipShape(Circle())
-            .overlay(Circle().stroke(foregroundColor, lineWidth: 1))
+            .frame(width: 46, height: 46)
+            .background(Color.slPurple.opacity(0.15), in: Circle())
+            .overlay(Circle().strokeBorder(foregroundColor.opacity(0.5), lineWidth: 1))
+            .contentShape(Circle())
+            .accessibilityLabel("إنشاء عنوان بديل")
+            .accessibilityAddTraits(.isButton)
             .onTapGesture(perform: onSelectCreate)
     }
 }

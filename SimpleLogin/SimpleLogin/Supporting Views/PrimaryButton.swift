@@ -11,20 +11,39 @@ struct PrimaryButton: View {
     let title: String
     let action: () async -> Void
 
+    @ViewBuilder
     var body: some View {
-        Button(action: {
-            Task {
-                await action()
+#if compiler(>=6.2)
+        if #available(iOS 26.0, *) {
+            Button(action: performAction) {
+                Text(title)
+                    .font(.headline.weight(.bold))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
             }
-        }, label: {
+            .buttonStyle(.glassProminent)
+            .tint(Color(.afoqButtonFill))
+        } else {
+            fallbackButton
+        }
+#else
+        fallbackButton
+#endif
+    }
+
+    private func performAction() {
+        Task { await action() }
+    }
+
+    private var fallbackButton: some View {
+        Button(action: performAction) {
             Text(title)
-                .font(.headline)
-                .fontWeight(.bold)
+                .font(.headline.weight(.bold))
                 .foregroundColor(.white)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical)
-                .background(Color(.afoqButtonFill))
-                .clipShape(RoundedRectangle(cornerRadius: 8))
-        })
+                .background(Color(.afoqButtonFill), in: Capsule())
+        }
     }
 }

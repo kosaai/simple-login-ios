@@ -94,6 +94,7 @@ struct AliasDetailView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .afoqSurface()
         .refreshable { await viewModel.refresh() }
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -177,8 +178,7 @@ private struct ActionsSection: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 10)
-        .background(colorScheme == .light ? Color(.systemBackground) : Color(.secondarySystemBackground))
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .afoqPanel(radius: 14)
     }
 
     private var pinUnpinButton: some View {
@@ -454,6 +454,7 @@ private struct AllActivitiesView: View {
                 Text("نشاط آخر ١٤ يومًا")
             })
         }
+        .afoqSurface()
         .toolbar {
             ToolbarItem(placement: .principal) {
                 AliasNavigationTitleView(alias: viewModel.alias)
@@ -513,6 +514,7 @@ private struct EditMailboxesView: View {
                 }
             })
         }
+        .afoqSurface()
         .toolbar {
             ToolbarItem(placement: .principal) {
                 AliasNavigationTitleView(alias: viewModel.alias)
@@ -555,6 +557,7 @@ private struct EditNotesView: View {
                     .padding(.vertical)
                 })
             }
+            .afoqSurface()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
@@ -610,6 +613,7 @@ private struct EditDisplayNameView: View {
                     .padding(.vertical)
                 })
             }
+            .afoqSurface()
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {

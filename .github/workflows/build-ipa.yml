@@ -18,10 +18,23 @@ jobs:
       - name: Select Xcode
         run: |
           set -euo pipefail
-          if [ -d /Applications/Xcode_16.4.app ]; then
-            sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
+          # Liquid Glass requires the iOS 26 SDK. Keep the iOS 15 deployment target.
+          if [ -d /Applications/Xcode_26.3.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          else
+            for candidate in /Applications/Xcode_26*.app; do
+              if [ -d "$candidate/Contents/Developer" ]; then
+                sudo xcode-select -s "$candidate/Contents/Developer"
+                break
+              fi
+            done
           fi
           xcodebuild -version
+          sdk="$(xcrun --sdk iphoneos --show-sdk-version)"
+          if [ "${sdk%%.*}" -lt 26 ]; then
+            echo "iOS 26 or newer SDK is required for Liquid Glass: $sdk"
+            exit 1
+          fi
 
       - name: Prepare Afoq Mail app icons
         run: bash scripts/prepare-afoq-icons.sh

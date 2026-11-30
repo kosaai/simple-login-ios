@@ -56,7 +56,6 @@ private extension StatsView {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(10)
-        .background(Color.secondary.opacity(0.1))
-        .clipShape(RoundedRectangle(cornerRadius: 8))
+        .afoqPanel(radius: 16)
     }
 }

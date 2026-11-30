@@ -94,7 +94,8 @@ struct AliasCompactView: View {
                         onSendMail: onSendMail,
                         onToggle: onToggle)
         }
-        .padding(8)
+        .padding(12)
+        .afoqPanel(radius: 20)
         .opacity(alias.enabled ? 1 : 0.5)
         .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
