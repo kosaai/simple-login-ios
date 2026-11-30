@@ -24,6 +24,7 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
     @Published var error: Error?
     private var currentPage = 0
     private var canLoadMorePages = true
+    private var searchRevision = 0
 
     private let dataController: DataController
 
@@ -36,6 +37,8 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
             .debounce(for: .seconds(0.5), scheduler: DispatchQueue.main)
             .sink { [unowned self] term in
                 guard term.count >= 2 else {
+                    searchRevision += 1
+                    isLoading = false
                     aliases.removeAll()
                     lastSearchTerm = nil
                     return
@@ -58,6 +61,7 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
     }
 
     func getMoreAliasesIfNeed(currentAlias alias: Alias) {
+        guard !aliases.isEmpty else { return }
         let thresholdIndex = aliases.index(aliases.endIndex, offsetBy: -1)
         guard aliases.firstIndex(where: { $0.id == alias.id }) == thresholdIndex else { return }
 
@@ -77,29 +81,37 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
         }
 
         guard !isLoading else { return }
+        isLoading = true
+        let revision = searchRevision
+        let page = currentPage
 
         Task { @MainActor in
-            defer { isLoading = false }
-            isLoading = true
+            defer { if revision == searchRevision { isLoading = false } }
             do {
                 let searchAliasesEndpoint = GetAliasesEndpoint(apiKey: session.apiKey.value,
-                                                               page: currentPage,
+                                                               page: page,
                                                                option: .search(query: lastSearchTerm))
                 let newAliases = try await session.execute(searchAliasesEndpoint).aliases
-                aliases.append(contentsOf: newAliases)
-                currentPage += 1
+                guard revision == searchRevision else { return }
+                let existingIDs = Set(aliases.map(\.id))
+                aliases.append(contentsOf: newAliases.filter { !existingIDs.contains($0.id) })
+                currentPage = page + 1
                 canLoadMorePages = newAliases.count == kDefaultPageSize
             } catch {
+                guard revision == searchRevision else { return }
                 self.error = error
             }
         }
     }
 
     private func initialSearch(term: String) {
+        searchRevision += 1
+        let revision = searchRevision
         currentPage = 0
         lastSearchTerm = term
 
         if !reachabilityObserver.reachable {
+            isLoading = false
             do {
                 aliases = try dataController.fetchAliases(page: currentPage, searchTerm: term)
                 currentPage = 1
@@ -110,18 +122,20 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
             return
         }
 
+        isLoading = true
         Task { @MainActor in
-            defer { isLoading = false }
-            isLoading = true
+            defer { if revision == searchRevision { isLoading = false } }
             do {
                 let searchAliasesEndpoint = GetAliasesEndpoint(apiKey: session.apiKey.value,
                                                                page: 0,
                                                                option: .search(query: term))
                 let newAliases = try await session.execute(searchAliasesEndpoint).aliases
+                guard revision == searchRevision else { return }
                 aliases = newAliases
                 currentPage = 1
                 canLoadMorePages = newAliases.count == kDefaultPageSize
             } catch {
+                guard revision == searchRevision else { return }
                 self.error = error
             }
         }
@@ -133,7 +147,12 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
     }
 
     func remove(alias: Alias) {
+        searchRevision += 1
+        isLoading = false
         aliases.removeAll { $0.id == alias.id }
+        if let term = lastSearchTerm {
+            initialSearch(term: term)
+        }
     }
 
     func toggle(alias: Alias) {
@@ -206,15 +225,16 @@ final class SearchAliasesViewModel: BaseReachabilitySessionViewModel, Observable
     }
 
     func delete(alias: Alias) {
+        guard !isUpdating else { return }
+        isUpdating = true
         Task { @MainActor in
             defer { isUpdating = false }
-            isUpdating = true
             do {
                 let deleteAliasEndpoint = DeleteAliasEndpoint(apiKey: session.apiKey.value,
                                                               aliasID: alias.id)
                 _ = try await session.execute(deleteAliasEndpoint)
-                self.deletedAlias = alias
                 self.remove(alias: alias)
+                self.deletedAlias = alias
                 try self.dataController.delete(alias)
             } catch {
                 self.error = error

@@ -164,6 +164,11 @@ struct AliasesView: View {
                             viewModel.handleCreatedAlias(createdAlias)
                         }
                     }
+                    .onReceive(viewModel.$deletedAliasID.compactMap { $0 }) { deletedID in
+                        if createdAlias?.id == deletedID {
+                            createdAlias = nil
+                        }
+                    }
                     .onReceive(Just(viewModel.updatedAlias)) { updatedAlias in
                         if let updatedAlias = updatedAlias, updatedAlias.id == createdAlias?.id {
                             createdAlias = updatedAlias

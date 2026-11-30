@@ -23,6 +23,7 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
 
     @Published private(set) var aliases: [Alias] = []
     @Published private(set) var updatedAlias: Alias?
+    @Published private(set) var deletedAliasID: Int?
     @Published private(set) var stats: Stats?
     @Published private(set) var isLoading = false
     @Published private(set) var isUpdating = false
@@ -31,6 +32,7 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
     private var cancellables = Set<AnyCancellable>()
     private var currentPage = 0
     private var canLoadMorePages = true
+    private var listRevision = 0
 
     private var filterOption: AliasFilterOption? {
         switch selectedStatus {
@@ -74,6 +76,7 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
             return
         }
 
+        guard !aliases.isEmpty else { return }
         let thresholdIndex = aliases.index(aliases.endIndex, offsetBy: -1)
         if aliases.firstIndex(where: { $0.id == alias.id }) == thresholdIndex {
             getMoreAliases()
@@ -98,17 +101,24 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
 
         // Online
         guard !isLoading, canLoadMorePages else { return }
+        isLoading = true
+        let revision = listRevision
+        let page = currentPage
         Task { @MainActor in
             defer { isLoading = false }
-            isLoading = true
             do {
-                self.stats = try await getStats()
-                let newAliases = try await getAliases(page: currentPage)
-                self.aliases.append(contentsOf: newAliases)
-                self.currentPage += 1
+                let fetchedStats = try await getStats()
+                guard revision == listRevision else { return }
+                let newAliases = try await getAliases(page: page)
+                guard revision == listRevision else { return }
+                self.stats = fetchedStats
+                let existingIDs = Set(self.aliases.map(\.id))
+                self.aliases.append(contentsOf: newAliases.filter { !existingIDs.contains($0.id) })
+                self.currentPage = page + 1
                 self.canLoadMorePages = newAliases.count == kDefaultPageSize
                 try self.dataController.update(newAliases)
             } catch {
+                guard revision == listRevision else { return }
                 self.error = error
             }
         }
@@ -116,12 +126,19 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
 
     @MainActor
     func refresh() async {
+        listRevision += 1
+        let revision = listRevision
         do {
-            aliases = try await getAliases(page: 0)
-            stats = try await getStats()
+            let fetchedAliases = try await getAliases(page: 0)
+            guard revision == listRevision else { return }
+            aliases = fetchedAliases
             currentPage = 1
-            canLoadMorePages = aliases.count == kDefaultPageSize
+            canLoadMorePages = fetchedAliases.count == kDefaultPageSize
+            let fetchedStats = try await getStats()
+            guard revision == listRevision else { return }
+            stats = fetchedStats
         } catch {
+            guard revision == listRevision else { return }
             self.error = error
         }
     }
@@ -149,12 +166,17 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
     }
 
     func remove(alias: Alias) {
+        // Invalidate any outstanding list requests before removing the confirmed deletion.
+        listRevision += 1
         aliases.removeAll { $0.id == alias.id }
+        deletedAliasID = alias.id
         do {
             try dataController.delete(alias)
         } catch {
             self.error = error
         }
+        // Reconcile pagination and statistics without delaying removal from the UI.
+        Task { await refresh() }
     }
 
     func toggle(alias: Alias) {
@@ -231,9 +253,10 @@ final class AliasesViewModel: BaseReachabilitySessionViewModel, ObservableObject
     }
 
     func delete(alias: Alias) {
+        guard !isUpdating else { return }
+        isUpdating = true
         Task { @MainActor in
             defer { isUpdating = false }
-            isUpdating = true
             do {
                 let deleteAliasEndpoint = DeleteAliasEndpoint(apiKey: session.apiKey.value,
                                                               aliasID: alias.id)

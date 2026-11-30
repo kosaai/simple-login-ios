@@ -86,7 +86,8 @@ final class SearchAliasesViewController: BaseViewController {
             onDeleteAlias: { [weak self] deletedAlias in
                 guard let self = self else { return }
                 self.onDeleteAlias(deletedAlias)
-                self.viewModel.remove(alias: alias)
+                self.viewModel.remove(alias: deletedAlias)
+                self.dismissPresentedViewController()
             },
             onUpgrade: onUpgrade)
             .toolbar {

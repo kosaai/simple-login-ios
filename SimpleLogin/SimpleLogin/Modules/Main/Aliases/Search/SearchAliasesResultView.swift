@@ -93,7 +93,7 @@ struct SearchAliasesResultView: View {
                 onUpdate(updatedAlias)
             }
         }
-        .onReceive(Just(viewModel.deletedAlias)) { deletedAlias in
+        .onReceive(viewModel.$deletedAlias) { deletedAlias in
             if let deletedAlias = deletedAlias {
                 onDelete(deletedAlias)
             }
