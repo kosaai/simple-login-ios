@@ -47,7 +47,7 @@ struct UpgradeView: View {
         }
         .navigationBarTitle("الترقية للحصول على مزيد من الميزات", displayMode: .inline)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(gradientBackground)
+        .background(AfoqBackdrop().ignoresSafeArea())
         .onAppear {
             viewModel.retrieveProductsInfo()
         }
@@ -69,16 +69,6 @@ struct UpgradeView: View {
                     presentationMode.wrappedValue.dismiss()
                 })
         }
-    }
-
-    private var gradientBackground: some View {
-        LinearGradient(gradient: .init(colors: [.slPurple.opacity(0.05),
-                                                .slPurple.opacity(0.1),
-                                                .slPurple.opacity(0.15),
-                                                .slPurple.opacity(0.2)]),
-                       startPoint: .top,
-                       endPoint: .bottom)
-            .edgesIgnoringSafeArea([.leading, .trailing, .bottom])
     }
 
     @ViewBuilder

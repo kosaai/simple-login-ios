@@ -31,8 +31,8 @@ extension UIColor {
     static var afoqBackground: UIColor {
         UIColor { traits in
             traits.userInterfaceStyle == .dark
-                ? UIColor(red: 0.106, green: 0.098, blue: 0.086, alpha: 1)
-                : UIColor(red: 0.976, green: 0.949, blue: 0.890, alpha: 1)
+                ? UIColor(red: 0.075, green: 0.075, blue: 0.075, alpha: 1)
+                : .white
         }
     }
 
@@ -43,17 +43,9 @@ extension UIColor {
 
 // Keep content readable; Liquid Glass belongs to the floating control layer.
 struct AfoqBackdrop: View {
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-
     var body: some View {
-        ZStack {
-            Color(.afoqBackground)
-            if !reduceTransparency {
-                LinearGradient(colors: [.slPurple.opacity(0.13), .clear, .slPurple.opacity(0.09)],
-                               startPoint: .topLeading, endPoint: .bottomTrailing)
-            }
-        }
-        .allowsHitTesting(false)
+        Color(.afoqBackground)
+            .allowsHitTesting(false)
     }
 }
 
@@ -72,7 +64,7 @@ private struct AfoqPanelModifier: ViewModifier {
                 }
             }
             .overlay {
-                shape.strokeBorder(Color.slPurple.opacity(0.19), lineWidth: 0.75)
+                shape.strokeBorder(Color.secondary.opacity(0.18), lineWidth: 0.75)
                     .allowsHitTesting(false)
             }
     }
