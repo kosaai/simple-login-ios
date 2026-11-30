@@ -10,7 +10,7 @@ import SwiftUI
 struct LogoView: View {
     var body: some View {
         VStack(spacing: 4) {
-            Image("LogoWithoutName")
+            Image("AfoqTransparentLogo")
                 .resizable()
                 .scaledToFit()
                 .frame(width: UIScreen.main.minLength / (UIDevice.current.userInterfaceIdiom == .pad ? 5 : 3))
